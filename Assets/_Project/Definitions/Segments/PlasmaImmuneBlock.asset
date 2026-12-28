@@ -23,3 +23,13 @@ MonoBehaviour:
   blocksNavigation: 1
   difficultyCost: 1
   healthDefinition: {fileID: 11400000, guid: 02839bb10e371854da4557bd0688b031, type: 2}
+  visualModel: {fileID: 919132149155446097, guid: e97458c22637586bbb81927e1493f864, type: 3}
+  impactDamageType: {fileID: 0}
+  impactCost: 1
+  retracts: 0
+  gateSill: {fileID: 0}
+  gateSignal: {fileID: 0}
+  closedSeconds: 2.2
+  travelSeconds: 0.55
+  openSeconds: 2.6
+  warningSeconds: 1.2

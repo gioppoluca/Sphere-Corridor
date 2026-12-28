@@ -30,7 +30,9 @@ namespace SphereCorridor.Editor
             EditorGUILayout.LabelField("Grid Preview", EditorStyles.boldLabel);
             EditorGUILayout.HelpBox(
                 "Rows progress along world X. Columns cross the corridor on world Z. " +
-                ". = floor, G = gap, I = immune block, V = vulnerable target.",
+                ". = floor, G = gap, I = immune, V = vulnerable, + = footprint. " +
+                "C = impact case, R = retracting gate, E = enemy, D = damageable, O = other. " +
+                "Near / Far edges: S = solid, W = window, F = flush, L = latch.",
                 MessageType.Info);
             DrawMatrixPreview((SegmentBlueprintDefinition)target);
 
@@ -57,19 +59,66 @@ namespace SphereCorridor.Editor
                 return;
             }
 
+            float risk = blueprint.GetContentRisk(out int tier);
+            EditorGUILayout.LabelField($"Content only | Risk {risk:0.##} | Minimum tier {tier}");
+            bool hasWalls = blueprint.NearBoundaryCount == blueprint.LengthCells &&
+                blueprint.FarBoundaryCount == blueprint.LengthCells;
+            var reserved = new bool[blueprint.FloorCellCount];
+            for (int x = 0; x < blueprint.LengthCells; x++)
+            {
+                for (int lane = 0; lane < blueprint.WidthCells; lane++)
+                {
+                    var area = blueprint.GetContentCell(x, lane).Footprint(x, lane);
+                    for (int row = Mathf.Max(0, area.xMin); row < Mathf.Min(area.xMax, blueprint.LengthCells); row++)
+                    {
+                        for (int col = Mathf.Max(0, area.yMin); col < Mathf.Min(area.yMax, blueprint.WidthCells); col++)
+                        {
+                            reserved[blueprint.GetIndex(row, col)] = true;
+                        }
+                    }
+                }
+            }
+
             EditorGUI.BeginDisabledGroup(true);
             for (int lengthIndex = 0; lengthIndex < blueprint.LengthCells; lengthIndex++)
             {
                 EditorGUILayout.BeginHorizontal();
                 GUILayout.Label($"{lengthIndex:00}", GUILayout.Width(24f));
+                if (hasWalls)
+                {
+                    GUILayout.Label(WallSymbol(blueprint.GetNearBoundary(lengthIndex).Definition), GUILayout.Width(18f));
+                }
                 for (int widthIndex = 0; widthIndex < blueprint.WidthCells; widthIndex++)
                 {
                     string symbol = GetCellSymbol(blueprint, lengthIndex, widthIndex);
+                    if (symbol == "." && reserved[blueprint.GetIndex(lengthIndex, widthIndex)])
+                    {
+                        symbol = "+";
+                    }
                     GUILayout.Button(symbol, GUILayout.Width(28f), GUILayout.Height(20f));
+                }
+                if (hasWalls)
+                {
+                    GUILayout.Label(WallSymbol(blueprint.GetFarBoundary(lengthIndex).Definition), GUILayout.Width(18f));
                 }
                 EditorGUILayout.EndHorizontal();
             }
             EditorGUI.EndDisabledGroup();
+        }
+
+        private static string WallSymbol(BoundaryTileDefinition tile)
+        {
+            if (tile == null)
+            {
+                return "-";
+            }
+            switch (tile.Kind)
+            {
+                case BoundaryKind.Structural: return "S";
+                case BoundaryKind.Window: return "W";
+                case BoundaryKind.Destructible: return tile.LatchDepth > 0f ? "L" : "F";
+                default: return "?";
+            }
         }
 
         /// <summary>Chooses an accessible text symbol for one composed cell.</summary>
@@ -82,6 +131,21 @@ namespace SphereCorridor.Editor
                 blueprint.GetContentCell(lengthIndex, widthIndex).Definition;
             if (content != null)
             {
+                if (content.Sentry != null)
+                {
+                    return "E";
+                }
+
+                if (content.Retracts)
+                {
+                    return "R";
+                }
+
+                if (content.ImpactDamageType != null)
+                {
+                    return "C";
+                }
+
                 if (content.StableId.Contains("immune"))
                 {
                     return "I";
@@ -92,7 +156,7 @@ namespace SphereCorridor.Editor
                     return "V";
                 }
 
-                return "O";
+                return content.HealthDefinition != null ? "D" : "O";
             }
 
             FloorTileDefinition floor = blueprint.GetFloorCell(lengthIndex, widthIndex).Definition;

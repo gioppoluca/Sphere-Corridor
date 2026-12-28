@@ -16,7 +16,6 @@ namespace SphereCorridor.Editor
     /// Generates the M2.1 layered grid blueprint and assigns it to the combat lab
     /// without requiring a Tools-menu installation action.
     /// </summary>
-    [InitializeOnLoad]
     public static class M21GridSegmentSetup
     {
         private const int CurrentRevision = 4;
@@ -24,56 +23,24 @@ namespace SphereCorridor.Editor
         private const int WidthCells = 6;
         private const float CellSize = 2f;
         private const string LogSubsystem = "M2.1Setup";
-        private const string LabRootName = "[M1 Movement Lab]";
-        private const string SessionKey = "SphereCorridor.M2.1.Revision4.AutomaticSetupAttempted";
-        private const string SegmentDefinitionPath = "Assets/_Project/Definitions/BasicMovementSegment.asset";
+        private const string SegmentDefinitionPath = GameplaySetup.CombatPath;
         private const string SegmentDefinitionsDirectory = "Assets/_Project/Definitions/Segments";
         private const string GridPrefabDirectory = "Assets/_Project/Prefabs/Corridor/Grid";
         private const string GridPrefabPath = GridPrefabDirectory + "/GridSegment.prefab";
-        private const string FixedGeometryPrefabPath = "Assets/_Project/Prefabs/Corridor/BasicMovementSegment.prefab";
+        private const string FixedGeometryPrefabPath = "Assets/_Project/Prefabs/Corridor/FixedCombatGap.prefab";
         private const string FloorDefinitionPath = SegmentDefinitionsDirectory + "/StandardFloor.asset";
         private const string GapDefinitionPath = SegmentDefinitionsDirectory + "/GapFloor.asset";
         private const string WallDefinitionPath = SegmentDefinitionsDirectory + "/StructuralWall.asset";
         private const string ImmunePlaceablePath = SegmentDefinitionsDirectory + "/PlasmaImmuneBlock.asset";
         private const string VulnerablePlaceablePath = SegmentDefinitionsDirectory + "/PlasmaVulnerableTarget.asset";
-        private const string BlueprintPath = SegmentDefinitionsDirectory + "/TrainingCombatGrid.asset";
-        private const string FloorMaterialPath = "Assets/_Project/Art/Materials/M1_Floor.mat";
-        private const string WallMaterialPath = "Assets/_Project/Art/Materials/M1_Wall.mat";
-        private const string ImmuneMaterialPath = "Assets/_Project/Art/Materials/M2_PlasmaImmune.mat";
-        private const string VulnerableMaterialPath = "Assets/_Project/Art/Materials/M2_PlasmaVulnerable.mat";
+        private const string BlueprintPath = SegmentDefinitionsDirectory + "/CombatGapGrid.asset";
+        private const string FloorMaterialPath = "Assets/_Project/Art/Materials/CorridorFloor.mat";
+        private const string WallMaterialPath = "Assets/_Project/Art/Materials/CorridorWall.mat";
+        private const string ImmuneMaterialPath = "Assets/_Project/Art/Materials/PlasmaResistantBlock.mat";
+        private const string VulnerableMaterialPath = "Assets/_Project/Art/Materials/DestructibleTarget.mat";
         private const string ImmuneHealthPath = "Assets/_Project/Definitions/Combat/PlasmaImmuneObstacleHealth.asset";
         private const string VulnerableHealthPath = "Assets/_Project/Definitions/Combat/PlasmaVulnerableTargetHealth.asset";
 
-        /// <summary>Schedules setup after compilation and asset import settle.</summary>
-        static M21GridSegmentSetup()
-        {
-            EditorApplication.delayCall += ApplyAutomaticallyIfNeeded;
-        }
-
-        /// <summary>
-        /// Attempts the idempotent grid-generation pass once per Editor session. The
-        /// session guard prevents repeated asset imports when no revision is required.
-        /// </summary>
-        private static void ApplyAutomaticallyIfNeeded()
-        {
-            if (SessionState.GetBool(SessionKey, false))
-            {
-                return;
-            }
-
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                EditorApplication.delayCall += ApplyAutomaticallyIfNeeded;
-                return;
-            }
-
-            SessionState.SetBool(SessionKey, true);
-            ApplyGridSegmentSetup();
-        }
-
-        /// <summary>Creates definition assets and replaces generated preview instances.</summary>
-        [MenuItem("Tools/Sphere Corridor/M2.1/Apply Grid Segment Setup")]
         public static void ApplyGridSegmentSetup()
         {
             // M2 is idempotent and supplies the combat definitions referenced by the
@@ -83,7 +50,7 @@ namespace SphereCorridor.Editor
             EnsureDirectories();
 
             Scene gameplayScene = EditorSceneManager.OpenScene(SceneIds.GameplayPath, OpenSceneMode.Single);
-            GameObject labRoot = GameObject.Find(LabRootName);
+            GameObject labRoot = GameplaySetup.FindLevel(gameplayScene);
             if (labRoot == null)
             {
                 AppLog.Error(LogSubsystem, "The generated movement/combat laboratory root was not found.");
@@ -162,7 +129,7 @@ namespace SphereCorridor.Editor
                 vulnerableHealth);
 
             SegmentBlueprintDefinition blueprint = EnsureAsset<SegmentBlueprintDefinition>(BlueprintPath);
-            ConfigureTrainingBlueprint(
+            ConfigureCombatGap(
                 blueprint,
                 standardFloor,
                 gapFloor,
@@ -172,7 +139,7 @@ namespace SphereCorridor.Editor
 
             if (!blueprint.IsValid(out string reason))
             {
-                AppLog.Error(LogSubsystem, $"Generated training blueprint is invalid: {reason}", blueprint);
+                AppLog.Error(LogSubsystem, $"Generated combat gap blueprint is invalid: {reason}", blueprint);
                 return;
             }
 
@@ -223,12 +190,11 @@ namespace SphereCorridor.Editor
             Selection.activeObject = blueprint;
             AppLog.Info(
                 LogSubsystem,
-                "M2.1 created automatically: the training corridor now comes from layered grid data.",
+                "M2.1 created automatically: the corridor now comes from layered grid data.",
                 blueprint);
         }
 
         /// <summary>Validates the blueprint, generic prefab, scene revision, and Bootstrap flow.</summary>
-        [MenuItem("Tools/Sphere Corridor/M2.1/Validate Grid Segment Setup")]
         public static void ValidateGridSegmentSetup()
         {
             bool valid = true;
@@ -264,7 +230,7 @@ namespace SphereCorridor.Editor
         }
 
         /// <summary>Creates the initial authored 20x6 matrix and its two wall strips.</summary>
-        private static void ConfigureTrainingBlueprint(
+        private static void ConfigureCombatGap(
             SegmentBlueprintDefinition blueprint,
             FloorTileDefinition standardFloor,
             FloorTileDefinition gapFloor,
@@ -296,7 +262,7 @@ namespace SphereCorridor.Editor
             contents[16 * WidthCells + 4] = new ContentGridCell(vulnerableTarget);
 
             blueprint.Configure(
-                "training_combat_grid",
+                "combat_gap_grid",
                 LengthCells,
                 WidthCells,
                 CellSize,

@@ -20,3 +20,6 @@ MonoBehaviour:
   thickness: 1
   surfaceElevation: 0
   mergeAdjacentCells: 1
+  surfaceModel: {fileID: 0}
+  gapApproachModel: {fileID: 0}
+  gapLiner: {fileID: 919132149155446097, guid: 3ac5c1a7b05f592e9f925a694f113f0d, type: 3}

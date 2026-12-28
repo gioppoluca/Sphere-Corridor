@@ -3,7 +3,10 @@
     "rootNamespace": "SphereCorridor.Editor",
     "references": [
         "SphereCorridor.Runtime",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "SphereCorridor.Diagnostics",
+        "IngameDebugConsole.Runtime",
+        "Unity.TextMeshPro"
     ],
     "includePlatforms": [
         "Editor"

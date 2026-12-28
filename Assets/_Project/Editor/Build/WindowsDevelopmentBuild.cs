@@ -1,65 +1,63 @@
-using System;
 using System.IO;
 using System.Linq;
 using SphereCorridor.Foundation;
 using UnityEditor;
+using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 
 namespace SphereCorridor.Editor.Build
 {
-    /// <summary>
-    /// Produces the repeatable local Windows development build required by M0.
-    /// This is intentionally usable without Jenkins or another CI server.
-    /// </summary>
+    /// <summary>Separate output directories and clean scene processing across configurations.</summary>
     public static class WindowsDevelopmentBuild
     {
-        private const string LogSubsystem = "Build";
-        private const string OutputDirectory = "Builds/WindowsDevelopment";
-        private const string ExecutablePath = OutputDirectory + "/SphereCorridor.exe";
-
-        /// <summary>
-        /// Validates the foundation and creates a debuggable Windows x64 player.
-        /// </summary>
-        [MenuItem("Tools/Sphere Corridor/M0/Build Windows Development")]
+        [MenuItem("Tools/Sphere Corridor/Build/Windows Development")]
         public static void Build()
+        {
+            BuildWindows(true);
+        }
+
+        [MenuItem("Tools/Sphere Corridor/Build/Windows Release")]
+        public static void BuildRelease()
+        {
+            BuildWindows(false);
+        }
+
+        private static void BuildWindows(bool development)
         {
             if (!M0ProjectSetup.ValidateFoundation(logSuccess: false))
             {
-                AppLog.Error(LogSubsystem, "Build cancelled because M0 validation failed.");
-                return;
+                throw new BuildFailedException("Foundation validation failed.");
             }
 
-            Directory.CreateDirectory(OutputDirectory);
-
-            string[] enabledScenes = EditorBuildSettings.scenes
-                .Where(scene => scene.enabled)
-                .Select(scene => scene.path)
-                .ToArray();
-
-            BuildPlayerOptions options = new BuildPlayerOptions
+            string directory = development ? "Builds/WindowsDevelopment" : "Builds/WindowsRelease";
+            Directory.CreateDirectory(directory);
+            BuildOptions flags = BuildOptions.CleanBuildCache | BuildOptions.DetailedBuildReport;
+            if (development)
             {
-                scenes = enabledScenes,
-                locationPathName = ExecutablePath,
+                flags |= BuildOptions.Development | BuildOptions.AllowDebugging;
+            }
+
+            var options = new BuildPlayerOptions
+            {
+                scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray(),
+                locationPathName = directory + "/SphereCorridor.exe",
                 target = BuildTarget.StandaloneWindows64,
-                options = BuildOptions.Development | BuildOptions.AllowDebugging
+                options = flags
             };
 
-            AppLog.Info(LogSubsystem, $"Starting Windows x64 development build at '{ExecutablePath}'.");
+            AppLog.Info("Build", $"Starting Windows x64 build at '{options.locationPathName}'.");
             BuildReport report = BuildPipeline.BuildPlayer(options);
             BuildSummary summary = report.summary;
-
             if (summary.result != BuildResult.Succeeded)
             {
-                AppLog.Error(
-                    LogSubsystem,
-                    $"Build failed with result {summary.result}, {summary.totalErrors} errors, " +
-                    $"and {summary.totalWarnings} warnings.");
-                throw new InvalidOperationException("Sphere Corridor Windows development build failed.");
+                throw new BuildFailedException($"Build {summary.result}. Errors {summary.totalErrors}, warnings {summary.totalWarnings}.");
             }
 
-            AppLog.Info(
-                LogSubsystem,
-                $"Build succeeded in {summary.totalTime.TotalSeconds:F1}s; size {summary.totalSize / (1024f * 1024f):F1} MiB.");
+            if (development)
+            {
+                File.Copy("Docs/ThirdParty/IngameDebugConsole-LICENSE.txt", directory + "/IngameDebugConsole-LICENSE.txt", true);
+            }
+            AppLog.Info("Build", $"Build succeeded in {summary.totalTime.TotalSeconds:F1}s, {summary.totalSize / (1024f * 1024f):F1} MiB.");
         }
     }
 }

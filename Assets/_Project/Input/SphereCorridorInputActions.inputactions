@@ -86,7 +86,7 @@
                 {
                     "name": "negative",
                     "id": "3d9fe0be-06ea-4427-a450-4c3b5066b51c",
-                    "path": "<Keyboard>/downArrow",
+                    "path": "<Keyboard>/leftArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
@@ -108,7 +108,7 @@
                 {
                     "name": "positive",
                     "id": "d7cb9557-c55a-480a-87a6-96489bdf06d3",
-                    "path": "<Keyboard>/upArrow",
+                    "path": "<Keyboard>/rightArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
@@ -152,13 +152,46 @@
                 {
                     "name": "",
                     "id": "25dd1d95-4a8a-43fa-b6ec-a39d3c21a283",
-                    "path": "<Gamepad>/leftStick/y",
+                    "path": "<Gamepad>/leftStick/x",
                     "interactions": "",
                     "processors": "axisDeadzone",
                     "groups": "Gamepad",
                     "action": "MoveHorizontal",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "Dpad Speed",
+                    "id": "13ca965a-d7f9-4b2b-a135-d18f26a3e003",
+                    "path": "1DAxis",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MoveHorizontal",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "negative",
+                    "id": "732024de-7ae9-41b6-a596-8704886c60bc",
+                    "path": "<Gamepad>/dpad/left",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "MoveHorizontal",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "positive",
+                    "id": "8e5cc2c9-42ba-43e9-bd21-4a1f78f453e7",
+                    "path": "<Gamepad>/dpad/right",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "MoveHorizontal",
+                    "isComposite": false,
+                    "isPartOfComposite": true
                 },
                 {
                     "name": "Keyboard",
@@ -185,7 +218,7 @@
                 {
                     "name": "negative",
                     "id": "0dff560d-bfb4-4db6-aa2e-521111e85291",
-                    "path": "<Keyboard>/leftArrow",
+                    "path": "<Keyboard>/downArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
@@ -207,7 +240,7 @@
                 {
                     "name": "positive",
                     "id": "2ca62577-a9ae-49a8-805a-b45f0804544d",
-                    "path": "<Keyboard>/rightArrow",
+                    "path": "<Keyboard>/upArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
@@ -218,13 +251,46 @@
                 {
                     "name": "",
                     "id": "1d9c15a1-20b8-45ac-a792-e285519a778e",
-                    "path": "<Gamepad>/leftStick/x",
+                    "path": "<Gamepad>/leftStick/y",
+                    "interactions": "",
+                    "processors": "axisDeadzone",
+                    "groups": "Gamepad",
+                    "action": "MoveLateral",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "Dpad Lateral",
+                    "id": "521fc933-207a-4f3e-9a91-39fa4bdd3d15",
+                    "path": "1DAxis",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MoveLateral",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "negative",
+                    "id": "74e66bc1-f21c-4a82-ae04-97592cdf53a6",
+                    "path": "<Gamepad>/dpad/down",
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",
                     "action": "MoveLateral",
                     "isComposite": false,
-                    "isPartOfComposite": false
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "positive",
+                    "id": "99cd9faf-cff7-4f68-87a8-b3f729b925e1",
+                    "path": "<Gamepad>/dpad/up",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "MoveLateral",
+                    "isComposite": false,
+                    "isPartOfComposite": true
                 },
                 {
                     "name": "",

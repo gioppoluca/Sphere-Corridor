@@ -22,3 +22,9 @@ MonoBehaviour:
   blocksActors: 1
   blocksProjectiles: 1
   mergeAdjacentCells: 1
+  panelHealth: {fileID: 0}
+  panelMaterial: {fileID: 0}
+  latchDepth: 0
+  surfaceModel: {fileID: 919132149155446097, guid: fa900745b6595b96a33281155c4e8396, type: 3}
+  insertModel: {fileID: 0}
+  latchModel: {fileID: 0}

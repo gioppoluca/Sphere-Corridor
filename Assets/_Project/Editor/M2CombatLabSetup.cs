@@ -14,18 +14,15 @@ namespace SphereCorridor.Editor
     /// Adds the M2 combat slice to the generated movement lab after scripts compile.
     /// The menu command remains only as a recovery and validation entry point.
     /// </summary>
-    [InitializeOnLoad]
     public static class M2CombatLabSetup
     {
         private const int CurrentRevision = 3;
         private const string LogSubsystem = "M2Setup";
-        private const string LabRootName = "[M1 Movement Lab]";
-        private const string SessionKey = "SphereCorridor.M2.Revision3.AutomaticSetupAttempted";
         private const string DefinitionsDirectory = "Assets/_Project/Definitions/Combat";
         private const string MaterialsDirectory = "Assets/_Project/Art/Materials";
         private const string PrefabsDirectory = "Assets/_Project/Prefabs/Combat";
-        private const string SegmentPrefabPath = "Assets/_Project/Prefabs/Corridor/BasicMovementSegment.prefab";
-        private const string SegmentDefinitionPath = "Assets/_Project/Definitions/BasicMovementSegment.asset";
+        private const string SegmentPrefabPath = "Assets/_Project/Prefabs/Corridor/FixedCombatGap.prefab";
+        private const string SegmentDefinitionPath = GameplaySetup.CombatPath;
         private const string PlasmaTypePath = DefinitionsDirectory + "/PlasmaDamage.asset";
         private const string StraightTrajectoryPath = DefinitionsDirectory + "/StraightTrajectory.asset";
         private const string DestroyEffectPath = DefinitionsDirectory + "/DestroyOnDeath.asset";
@@ -35,36 +32,6 @@ namespace SphereCorridor.Editor
         private const string WeaponPath = DefinitionsDirectory + "/PlayerPlasmaWeapon.asset";
         private const string ProjectilePrefabPath = PrefabsDirectory + "/PlasmaProjectile.prefab";
 
-        /// <summary>
-        /// Defers generation until Unity has loaded this editor assembly; direct asset
-        /// writes inside a static constructor can collide with script import.
-        /// </summary>
-        static M2CombatLabSetup()
-        {
-            EditorApplication.delayCall += ApplyAutomaticallyIfNeeded;
-        }
-
-        /// <summary>Waits for a safe AssetDatabase state and attempts setup once per session.</summary>
-        private static void ApplyAutomaticallyIfNeeded()
-        {
-            if (SessionState.GetBool(SessionKey, false))
-            {
-                return;
-            }
-
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                EditorApplication.delayCall += ApplyAutomaticallyIfNeeded;
-                return;
-            }
-
-            SessionState.SetBool(SessionKey, true);
-            ApplyCombatLabSetup();
-        }
-
-        /// <summary>Creates combat data and patches only the generated M1 laboratory content.</summary>
-        [MenuItem("Tools/Sphere Corridor/M2/Apply Combat Lab Setup")]
         public static void ApplyCombatLabSetup()
         {
             // Calling the idempotent M1 setup first makes this patch safe on both the
@@ -73,7 +40,7 @@ namespace SphereCorridor.Editor
             EnsureDirectories();
 
             Scene gameplayScene = EditorSceneManager.OpenScene(SceneIds.GameplayPath, OpenSceneMode.Single);
-            GameObject labRoot = GameObject.Find(LabRootName);
+            GameObject labRoot = GameplaySetup.FindLevel(gameplayScene);
             if (labRoot == null)
             {
                 AppLog.Error(LogSubsystem, "The generated M1 laboratory root was not found.");
@@ -96,18 +63,18 @@ namespace SphereCorridor.Editor
                 EnsureAsset<DestroyOnDeathEffectDefinition>(DestroyEffectPath);
 
             Material plasmaMaterial = EnsureRenderMaterial(
-                "M2_Plasma",
+                "PlasmaProjectile",
                 new Color(0.08f, 0.95f, 1f),
                 0.2f,
                 0.9f,
                 emissionColor: new Color(0.02f, 0.8f, 1f) * 3f);
             Material immuneMaterial = EnsureRenderMaterial(
-                "M2_PlasmaImmune",
+                "PlasmaResistantBlock",
                 new Color(1f, 0.40f, 0.06f),
                 0.35f,
                 0.45f);
             Material vulnerableMaterial = EnsureRenderMaterial(
-                "M2_PlasmaVulnerable",
+                "DestructibleTarget",
                 new Color(0.95f, 0.12f, 0.72f),
                 0.15f,
                 0.65f);
@@ -185,7 +152,6 @@ namespace SphereCorridor.Editor
         }
 
         /// <summary>Checks the generated combat slice without changing it.</summary>
-        [MenuItem("Tools/Sphere Corridor/M2/Validate Combat Lab")]
         public static void ValidateCombatLab()
         {
             bool valid = true;
@@ -207,7 +173,7 @@ namespace SphereCorridor.Editor
             }
             else if (!CorridorSegmentCompatibility.CanFollow(segment, segment, out string compatibilityReason))
             {
-                AppLog.Error(LogSubsystem, $"Training segment cannot follow itself: {compatibilityReason}");
+                AppLog.Error(LogSubsystem, $"Combat gap segment cannot follow itself: {compatibilityReason}");
                 valid = false;
             }
 
@@ -248,7 +214,7 @@ namespace SphereCorridor.Editor
             return prefab.GetComponent<ProjectileInstance>();
         }
 
-        /// <summary>Reauthors only the two generated training obstacles inside the prefab.</summary>
+        /// <summary>Reauthors only the two generated combat obstacles inside the prefab.</summary>
         private static bool ConfigureCombatTargetsOnGeneratedSegment(
             Material immuneMaterial,
             Material vulnerableMaterial,
@@ -259,7 +225,11 @@ namespace SphereCorridor.Editor
             try
             {
                 Transform immune = FindDescendant(root.transform, "Low Jump Barrier");
-                immune ??= FindDescendant(root.transform, "Plasma Immune Block");
+                if (immune == null)
+                {
+                    immune = FindDescendant(root.transform, "Plasma Immune Block");
+                }
+
                 if (immune == null)
                 {
                     AppLog.Error(LogSubsystem, "The generated Low Jump Barrier was not found in the segment prefab.");
@@ -357,8 +327,12 @@ namespace SphereCorridor.Editor
                 muzzleObject.transform.SetParent(player);
                 muzzle = muzzleObject.transform;
             }
-            muzzle.localPosition = new Vector3(0.85f, 0f, 0f);
-            muzzle.localRotation = Quaternion.Euler(0f, 90f, 0f);
+            // The modular emitter owns the nested muzzle's pose.
+            if (muzzle.parent == player)
+            {
+                muzzle.localPosition = new Vector3(0.85f, 0f, 0f);
+                muzzle.localRotation = Quaternion.Euler(0f, 90f, 0f);
+            }
 
             Transform combatRoot = FindDescendant(labRoot.transform, "Combat Systems");
             if (combatRoot == null)

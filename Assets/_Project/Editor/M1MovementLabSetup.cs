@@ -15,14 +15,11 @@ namespace SphereCorridor.Editor
     /// Creates the generated M1 movement laboratory without requiring
     /// manual scene authoring or a Tools-menu installation step.
     /// </summary>
-    [InitializeOnLoad]
     public static class M1MovementLabSetup
     {
         private const int CurrentRevision = 2;
         private const float SegmentLength = 40f;
         private const string LogSubsystem = "M1Setup";
-        private const string LabRootName = "[M1 Movement Lab]";
-        private const string AutomaticSetupSessionKey = "SphereCorridor.M1.Revision2.AutomaticSetupAttempted";
         private const string InputActionsPath = "Assets/_Project/Input/SphereCorridorInputActions.inputactions";
         private const string DefinitionsDirectory = "Assets/_Project/Definitions";
         private const string MaterialsDirectory = "Assets/_Project/Art/Materials";
@@ -30,47 +27,24 @@ namespace SphereCorridor.Editor
         private const string PrefabsDirectory = "Assets/_Project/Prefabs/Corridor";
         private const string MovementDefinitionPath = DefinitionsDirectory + "/PlayerMovementDefinition.asset";
         private const string CameraDefinitionPath = DefinitionsDirectory + "/MovementCameraDefinition.asset";
-        private const string SegmentDefinitionPath = DefinitionsDirectory + "/BasicMovementSegment.asset";
-        private const string SegmentPrefabPath = PrefabsDirectory + "/BasicMovementSegment.prefab";
+        private const string SegmentDefinitionPath = GameplaySetup.CombatPath;
+        private const string SegmentPrefabPath = PrefabsDirectory + "/FixedCombatGap.prefab";
         private const string FrictionMaterialPath = PhysicsDirectory + "/PlayerZeroFriction.physicMaterial";
 
-        /// <summary>
-        /// Schedules setup after Unity finishes importing and compiling the surgical patch.
-        /// </summary>
-        static M1MovementLabSetup()
-        {
-            EditorApplication.delayCall += ApplyAutomaticallyIfNeeded;
-        }
-
-        /// <summary>
-        /// Runs once per editor session and waits for a safe asset-database state.
-        /// </summary>
-        private static void ApplyAutomaticallyIfNeeded()
-        {
-            if (SessionState.GetBool(AutomaticSetupSessionKey, false))
-            {
-                return;
-            }
-
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                EditorApplication.delayCall += ApplyAutomaticallyIfNeeded;
-                return;
-            }
-
-            SessionState.SetBool(AutomaticSetupSessionKey, true);
-            ApplyMovementLabSetup();
-        }
-
-        /// <summary>
-        /// Builds revision 2 or preserves an already-current generated laboratory.
-        /// </summary>
-        [MenuItem("Tools/Sphere Corridor/M1/Apply Movement Lab Setup")]
         public static void ApplyMovementLabSetup()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
             {
                 AppLog.Warning(LogSubsystem, "Movement Lab generation cancelled because the open scene was not saved.");
+                return;
+            }
+
+            Scene gameplayScene = EditorSceneManager.OpenScene(SceneIds.GameplayPath, OpenSceneMode.Single);
+            GameObject existingLab = GameplaySetup.FindLevel(gameplayScene);
+            if (IsCurrentRevision(existingLab))
+            {
+                Selection.activeGameObject = existingLab;
+                AppLog.Info(LogSubsystem, "M1.1 Movement Lab is already current; scene content was preserved.", existingLab);
                 return;
             }
 
@@ -86,10 +60,10 @@ namespace SphereCorridor.Editor
             PlayerMovementDefinition movementDefinition = EnsureAsset<PlayerMovementDefinition>(MovementDefinitionPath);
             MovementCameraDefinition cameraDefinition = EnsureAsset<MovementCameraDefinition>(CameraDefinitionPath);
 
-            Material floorMaterial = EnsureRenderMaterial("M1_Floor", new Color(0.10f, 0.15f, 0.22f), 0.05f, 0.25f);
-            Material wallMaterial = EnsureRenderMaterial("M1_Wall", new Color(0.18f, 0.30f, 0.42f), 0.15f, 0.35f);
-            Material playerMaterial = EnsureRenderMaterial("M1_Player", new Color(0.15f, 0.75f, 1f), 0.65f, 0.75f);
-            Material obstacleMaterial = EnsureRenderMaterial("M1_Obstacle", new Color(1f, 0.45f, 0.08f), 0.1f, 0.35f);
+            Material floorMaterial = EnsureRenderMaterial("CorridorFloor", new Color(0.10f, 0.15f, 0.22f), 0.05f, 0.25f);
+            Material wallMaterial = EnsureRenderMaterial("CorridorWall", new Color(0.18f, 0.30f, 0.42f), 0.15f, 0.35f);
+            Material playerMaterial = EnsureRenderMaterial("SphereShell", new Color(0.15f, 0.75f, 1f), 0.65f, 0.75f);
+            Material obstacleMaterial = EnsureRenderMaterial("JumpBarrier", new Color(1f, 0.45f, 0.08f), 0.1f, 0.35f);
             PhysicsMaterial frictionMaterial = EnsureZeroFrictionMaterial();
 
             CorridorSegmentDefinition segmentDefinition = EnsureAsset<CorridorSegmentDefinition>(SegmentDefinitionPath);
@@ -106,17 +80,8 @@ namespace SphereCorridor.Editor
                     wallMaterial,
                     obstacleMaterial);
             }
-            segmentDefinition.Configure("movement_training", SegmentLength, segmentPrefab);
+            segmentDefinition.Configure("combat_gap", SegmentLength, segmentPrefab);
             EditorUtility.SetDirty(segmentDefinition);
-
-            Scene gameplayScene = EditorSceneManager.OpenScene(SceneIds.GameplayPath, OpenSceneMode.Single);
-            GameObject existingLab = GameObject.Find(LabRootName);
-            if (IsCurrentRevision(existingLab))
-            {
-                Selection.activeGameObject = existingLab;
-                AppLog.Info(LogSubsystem, "M1.1 Movement Lab is already current; scene content was preserved.", existingLab);
-                return;
-            }
 
             if (existingLab != null)
             {
@@ -126,7 +91,7 @@ namespace SphereCorridor.Editor
 
             RemoveEarlierGeneratedSceneObjects();
 
-            GameObject labRoot = new GameObject(LabRootName);
+            GameObject labRoot = new GameObject("Level");
             MovementLabRevision revision = labRoot.AddComponent<MovementLabRevision>();
             revision.Configure(CurrentRevision);
 
@@ -136,7 +101,6 @@ namespace SphereCorridor.Editor
 
             PlayerMovementMotor motor = CreatePlayer(
                 labRoot.transform,
-                inputAsset,
                 movementDefinition,
                 playerMaterial,
                 frictionMaterial,
@@ -149,7 +113,9 @@ namespace SphereCorridor.Editor
             GameObject streamerObject = new GameObject("Corridor Segment Streamer");
             streamerObject.transform.SetParent(labRoot.transform);
             CorridorSegmentStreamer streamer = streamerObject.AddComponent<CorridorSegmentStreamer>();
-            streamer.Configure(motor.transform, followCamera, segmentsRoot.transform, new[] { segmentDefinition });
+            // Planning data is assigned by the latest corridor milestone. M1 owns
+            // only the physical player, camera, and live-instance root references.
+            streamer.Configure(motor.transform, followCamera, segmentsRoot.transform);
 
             GameObject overlayObject = new GameObject("Movement Debug Overlay");
             overlayObject.transform.SetParent(labRoot.transform);
@@ -170,7 +136,6 @@ namespace SphereCorridor.Editor
         /// <summary>
         /// Checks the generated scene and data assets without modifying them.
         /// </summary>
-        [MenuItem("Tools/Sphere Corridor/M1/Validate Movement Lab")]
         public static void ValidateMovementLab()
         {
             bool valid = true;
@@ -212,7 +177,7 @@ namespace SphereCorridor.Editor
             }
 
             Scene gameplayScene = EditorSceneManager.OpenScene(SceneIds.GameplayPath, OpenSceneMode.Single);
-            GameObject labRoot = GameObject.Find(LabRootName);
+            GameObject labRoot = GameplaySetup.FindLevel(gameplayScene);
             if (!IsCurrentRevision(labRoot) || labRoot.scene != gameplayScene)
             {
                 AppLog.Error(LogSubsystem, "Gameplay does not contain the current M1.1 lab revision.");
@@ -293,12 +258,12 @@ namespace SphereCorridor.Editor
                 return prefab;
             }
 
-            GameObject template = new GameObject("Basic Movement Segment");
+            GameObject template = new GameObject("Fixed Combat Gap");
             CorridorSegmentInstance instance = template.AddComponent<CorridorSegmentInstance>();
             instance.Configure(definition, 0);
-            template.name = "Basic Movement Segment";
+            template.name = "Fixed Combat Gap";
 
-            // Two floor pieces retain a 2 m jump gap near the end of every training segment.
+            // Two floor pieces retain a 2 m jump gap near the end of every combat gap segment.
             CreatePrimitive("Floor Before Gap", PrimitiveType.Cube, new Vector3(-2.5f, -0.5f, 0f),
                 new Vector3(35f, 1f, 12f), floorMaterial, template.transform);
             CreatePrimitive("Floor After Gap", PrimitiveType.Cube, new Vector3(18.5f, -0.5f, 0f),
@@ -337,7 +302,6 @@ namespace SphereCorridor.Editor
         /// </summary>
         private static PlayerMovementMotor CreatePlayer(
             Transform parent,
-            InputActionAsset inputAsset,
             PlayerMovementDefinition definition,
             Material playerMaterial,
             PhysicsMaterial frictionMaterial,
@@ -369,7 +333,6 @@ namespace SphereCorridor.Editor
             shell.GetComponent<Renderer>().sharedMaterial = playerMaterial;
 
             PlayerInputReader inputReader = player.AddComponent<PlayerInputReader>();
-            inputReader.Configure(inputAsset);
 
             PlayerMovementMotor motor = player.AddComponent<PlayerMovementMotor>();
             motor.Configure(definition, inputReader, playerBody, sphereCollider, shell.transform);

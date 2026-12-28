@@ -16,3 +16,70 @@ csharp_style_namespace_declarations = block_scoped
 [*.{json,inputactions,asmdef}]
 indent_style = space
 indent_size = 4
+
+# Project code. IDE suggestions stay advisory. Unity object lifetime and
+# incorrect message signatures warrant review before merging.
+[Assets/_Project/**/*.cs]
+dotnet_diagnostic.UNT0001.severity = suggestion
+dotnet_diagnostic.UNT0002.severity = suggestion
+dotnet_diagnostic.UNT0003.severity = suggestion
+dotnet_diagnostic.UNT0004.severity = warning
+dotnet_diagnostic.UNT0006.severity = warning
+dotnet_diagnostic.UNT0007.severity = warning
+dotnet_diagnostic.UNT0008.severity = warning
+dotnet_diagnostic.UNT0009.severity = warning
+dotnet_diagnostic.UNT0010.severity = warning
+dotnet_diagnostic.UNT0011.severity = warning
+dotnet_diagnostic.UNT0012.severity = warning
+dotnet_diagnostic.UNT0013.severity = warning
+dotnet_diagnostic.UNT0014.severity = warning
+dotnet_diagnostic.UNT0016.severity = suggestion
+dotnet_diagnostic.UNT0023.severity = warning
+dotnet_diagnostic.UNT0029.severity = warning
+dotnet_diagnostic.UNT0031.severity = warning
+dotnet_diagnostic.UNT0039.severity = suggestion
+
+dotnet_diagnostic.IDE0005.severity = suggestion
+dotnet_diagnostic.IDE0040.severity = suggestion
+dotnet_diagnostic.IDE0011.severity = suggestion
+dotnet_diagnostic.IDE0060.severity = suggestion
+dotnet_diagnostic.IDE0082.severity = suggestion
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:suggestion
+csharp_prefer_braces = true:suggestion
+csharp_style_expression_bodied_properties = when_on_single_line:suggestion
+
+dotnet_naming_rule.public_symbols.symbols = public_symbols
+dotnet_naming_rule.public_symbols.style = pascal
+dotnet_naming_rule.public_symbols.severity = suggestion
+dotnet_naming_symbols.public_symbols.applicable_kinds = class, struct, enum, delegate, method, property, event, namespace
+dotnet_naming_symbols.public_symbols.applicable_accessibilities = *
+dotnet_naming_style.pascal.capitalization = pascal_case
+
+dotnet_naming_rule.interfaces.symbols = interfaces
+dotnet_naming_rule.interfaces.style = interface_name
+dotnet_naming_rule.interfaces.severity = suggestion
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_style.interface_name.capitalization = pascal_case
+dotnet_naming_style.interface_name.required_prefix = I
+
+dotnet_naming_rule.fields.symbols = fields
+dotnet_naming_rule.fields.style = camel
+dotnet_naming_rule.fields.severity = suggestion
+dotnet_naming_symbols.fields.applicable_kinds = field
+dotnet_naming_symbols.fields.applicable_accessibilities = private
+dotnet_naming_style.camel.capitalization = camel_case
+
+dotnet_naming_rule.constants.symbols = constants
+dotnet_naming_rule.constants.style = pascal
+dotnet_naming_rule.constants.severity = suggestion
+dotnet_naming_symbols.constants.applicable_kinds = field
+dotnet_naming_symbols.constants.applicable_accessibilities = private
+dotnet_naming_symbols.constants.required_modifiers = const
+
+dotnet_naming_rule.parameters.symbols = parameters
+dotnet_naming_rule.parameters.style = camel
+dotnet_naming_rule.parameters.severity = suggestion
+dotnet_naming_symbols.parameters.applicable_kinds = parameter
+
+[Assets/_Project/Input/SphereCorridorInputActions.cs]
+generated_code = true

@@ -1,5 +1,9 @@
 # Modifiche
 
+## 2026-12-28 · M3.5.3 e M3.5.4
+
+- Aggiunti Launch Bay e Arrival Bay, due tile, paratie, sorgenti Blender, studio collegato, avanzamento, vittoria e ripetizione del seed. Aggiornati catalogo, profilo, pianificatore, gestione dei segmenti, console, prove EditMode e PlayMode. Il percorso standard finisce alla dodicesima sezione. [Installazione e collaudo](Docs/Development/M3.5.3-4.md).
+
 ## 2026-12-28 · M3.5.1 e M3.5.2
 
 - Aggiunti vite per tentativo, recupero locale dopo colpo o caduta, protezione, riepilogo di sconfitta e ripetizione gratuita. Gestiti danni modificabili e array di effetti su colpi e impatti, due asset di esempio, comandi diagnostici e test. Scene e catalogo invariati. [Installazione, regolazioni e collaudo](Docs/Development/M3.5.1-2.md).

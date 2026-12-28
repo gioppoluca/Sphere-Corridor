@@ -1,5 +1,10 @@
 # Decisioni tecniche
 
+## 2026-12-28 · M3.5.3 e M3.5.4
+
+- Confermato il collaudo di M3.5.1 e M3.5.2. L'avvio e il traguardo usano due matrici dedicate da 40 m, con suolo continuo e ruoli espliciti. La vittoria si attiva al passaggio del centro della sfera viva sulla linea, anche in salto. La ripetizione del piano è riservata ai cataloghi di prova privi di estremi.
+- Come impostazione iniziale da collaudare, StandardRun conta 12 segmenti totali, di cui 10 intermedi. I centri delle fasce distano 440 m. Il profilo usa generatore 2 e contenuti 3. La selezione conserva i vincoli durante un massimo di otto tentativi deterministici per risolvere i vicoli ciechi. La composizione per budget rimane in M4. [Configurazione e prove](Docs/Development/M3.5.3-4.md).
+
 ## 2026-12-28 · M3.5.1 e M3.5.2
 
 - **Decisione approvata sulle vite.** La partita parte con tre vite totali, compresa quella attiva. Le prime due morti comportano un rientro locale. La terza chiude il tentativo. I nuovi tentativi sono illimitati e gratuiti, con ripetizione dello stesso seed. Nessuna vendita di vite o rientri. Questa decisione aggiorna la regola di sconfitta alla prima morte e la voce sulle vite del GDD v0.2 (§3.5, §15.3 e tabella Lives/energy). Integrità e scudo restano indipendenti dalle vite.

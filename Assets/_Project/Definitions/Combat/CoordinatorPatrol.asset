@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3ec50ebfd395719a6a66de3756eaaf0, type: 3}
+  m_Name: CoordinatorPatrol
+  m_EditorClassIdentifier: SphereCorridor.Runtime::SphereCorridor.Enemies.SentryDefinition
+  impactType: {fileID: 11400000, guid: 42fa22d8185c55eea496bd12f2694f4c, type: 2}
+  warningMaterial: {fileID: 2100000, guid: f45e3a7cb09f53a1aa941aa7a0737446, type: 2}
+  contactDamage: 1
+  detectionRange: 14
+  patrolRadius: 0.21
+  patrolSpeed: 1.4
+  minimumShotDistance: 2
+  huntGraph: {fileID: 11400004, guid: 36a1c3893f4956bf843f3aea3d8ea8d6, type: 2}
+  role: 2

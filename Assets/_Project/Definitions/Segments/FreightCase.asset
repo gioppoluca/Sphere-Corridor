@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f0e09ec7fb86d2449ce191c07c041f2, type: 3}
+  m_Name: FreightCase
+  m_EditorClassIdentifier: SphereCorridor.Runtime::SphereCorridor.Corridor.Grid.SegmentPlaceableDefinition
+  stableId: freight_case
+  prefabOverride: {fileID: 0}
+  fallbackShape: 0
+  material: {fileID: 2100000, guid: a813a02e235fd7845ae2edebb8c098a1, type: 2}
+  localScale: {x: 1.5, y: 1.25, z: 1.5}
+  localOffset: {x: 0, y: 0.625, z: 0}
+  footprintLengthCells: 1
+  footprintWidthCells: 1
+  blocksNavigation: 1
+  difficultyCost: 1
+  healthDefinition: {fileID: 11400000, guid: 4357b2d6a2fd5cab93818185e9ab6045, type: 2}
+  visualModel: {fileID: 919132149155446097, guid: 1fb493d56a5250e38cfad4e411f77dc0, type: 3}
+  impactDamageType: {fileID: 11400000, guid: 42fa22d8185c55eea496bd12f2694f4c, type: 2}
+  impactCost: 1
+  retracts: 0
+  gateSill: {fileID: 0}
+  gateSignal: {fileID: 0}
+  closedSeconds: 2.2
+  travelSeconds: 0.55
+  openSeconds: 2.6
+  warningSeconds: 1.2

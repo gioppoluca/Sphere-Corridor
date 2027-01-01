@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: PlayerHealth
   m_EditorClassIdentifier: SphereCorridor.Runtime::SphereCorridor.Combat.HealthDefinition
   maximumHealth: 5
+  invulnerabilitySeconds: 0.6
   faction: 1
   allowFriendlyFire: 0
   resistances: []

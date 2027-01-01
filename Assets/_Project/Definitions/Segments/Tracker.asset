@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f0e09ec7fb86d2449ce191c07c041f2, type: 3}
+  m_Name: Tracker
+  m_EditorClassIdentifier: SphereCorridor.Runtime::SphereCorridor.Corridor.Grid.SegmentPlaceableDefinition
+  stableId: tracker
+  prefabOverride: {fileID: 0}
+  fallbackShape: 0
+  material: {fileID: 2100000, guid: f45e3a7cb09f53a1aa941aa7a0737446, type: 2}
+  localScale: {x: 1.5, y: 0.76, z: 1.88}
+  localOffset: {x: 0, y: 0.7, z: 0}
+  footprintLengthCells: 5
+  footprintWidthCells: 2
+  blocksNavigation: 1
+  difficultyCost: 5
+  minimumTier: 0
+  pressure:
+    movement: 0
+    combat: 1
+    speed: 0
+    environment: 0
+    resource: 0
+  sentry: {fileID: 11400000, guid: 4c151569f94b4fd6aaa51254a4fd3d1e, type: 2}
+  healthDefinition: {fileID: 11400000, guid: deca1131227c4febbff4ed354d14310c, type: 2}
+  visualModel: {fileID: 919132149155446097, guid: b78564e8bc5341de9b012605c06092c5, type: 3}
+  impactDamageType: {fileID: 0}
+  impactCost: 1
+  retracts: 0
+  gateSill: {fileID: 0}
+  gateSignal: {fileID: 0}
+  closedSeconds: 2.2
+  travelSeconds: 0.55
+  openSeconds: 2.6
+  warningSeconds: 1.2

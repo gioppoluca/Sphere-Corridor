@@ -1,0 +1,800 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8ad5b25a5635d1ea83730c7107a2c5a, type: 3}
+  m_Name: StandardHazards
+  m_EditorClassIdentifier: SphereCorridor.Runtime::SphereCorridor.Corridor.Generation.HazardCatalog
+  contentVersion: 19
+  bonuses: {fileID: 11400000, guid: b6557ce0c76041c6a01271aab031bcbc, type: 2}
+  structureSeedVersion: 4
+  rules:
+  - source: {fileID: 11400000, guid: bdd5760d18794964eaadee1eedddc555, type: 2}
+    surfaceCost: 1
+    minimumLevel: 1
+    minimumTier: 0
+    weightAtLevelOne: 10
+    weightPerLevel: -1
+    maximumWeight: 0
+    maximumPerSegment: 4
+    cooldownSegments: 0
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 0
+      environment: 0
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: b3792121919a595b8b5715ef9d9654b2, type: 2}
+    surfaceCost: 1
+    minimumLevel: 1
+    minimumTier: 0
+    weightAtLevelOne: 8
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 4
+    cooldownSegments: 0
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 0
+      environment: 0
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: 225c95b463ba51fc8f765baa9771b936, type: 2}
+    surfaceCost: 1
+    minimumLevel: 1
+    minimumTier: 0
+    weightAtLevelOne: 5
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 2
+    cooldownSegments: 0
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 0
+      environment: 0
+      resource: 0
+    modifiers:
+    - enabled: 1
+      parameter: 5
+      formula: 0
+      startLevel: 20
+      capLevel: 21
+      stepLevels: 5
+      amount: 1
+      percent: 0
+  - source: {fileID: 11400000, guid: dfb35d73ec1f50989958b6060319012f, type: 2}
+    surfaceCost: 1
+    minimumLevel: 3
+    minimumTier: 0
+    weightAtLevelOne: 3
+    weightPerLevel: 1
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 0
+      combat: 0
+      speed: 0
+      environment: 1
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: ec15faffd7fc5df5a9a0835c2692b4f8, type: 2}
+    dropPercent: 70
+    surfaceCost: 1
+    minimumLevel: 3
+    minimumTier: 0
+    weightAtLevelOne: 1
+    weightPerLevel: 1
+    maximumWeight: 15
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 0
+      combat: 1
+      speed: 0
+      environment: 0
+      resource: 0
+    modifiers:
+    - enabled: 1
+      parameter: 5
+      formula: 2
+      startLevel: 1
+      capLevel: 21
+      stepLevels: 5
+      amount: 1
+      percent: 0
+    - enabled: 1
+      parameter: 0
+      formula: 2
+      startLevel: 1
+      capLevel: 21
+      stepLevels: 5
+      amount: 1
+      percent: 0
+  - source: {fileID: 11400000, guid: 3f570d71c0b992d4b9140d1373fc0d7d, type: 2}
+    surfaceCost: 2
+    minimumLevel: 6
+    minimumTier: 1
+    weightAtLevelOne: 3
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 2
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 0
+      environment: 0
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: 819f803e47a551239b1ea56ac428d386, type: 2}
+    surfaceCost: 0
+    minimumLevel: 8
+    minimumTier: 0
+    weightAtLevelOne: 3
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 0
+      combat: 0
+      speed: 0
+      environment: 0
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: 3992ccbc6d225887b496ce90cffc967d, type: 2}
+    surfaceCost: 0
+    minimumLevel: 6
+    minimumTier: 0
+    weightAtLevelOne: 3
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 0
+      combat: 0
+      speed: 0
+      environment: 0
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: 14cdbabd17594474a16f64cb00544939, type: 2}
+    surfaceCost: 1
+    minimumLevel: 1
+    minimumTier: 0
+    weightAtLevelOne: 6
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 2
+    cooldownSegments: 0
+    fallbackPressure:
+      movement: 0
+      combat: 0
+      speed: 0
+      environment: 1
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: 1e69e4cac86640be8d950c23aa76a032, type: 2}
+    surfaceCost: 1
+    minimumLevel: 2
+    minimumTier: 0
+    weightAtLevelOne: 5
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 0
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 1
+      environment: 0
+      resource: 0
+    modifiers:
+    - enabled: 1
+      parameter: 24
+      formula: 2
+      startLevel: 2
+      capLevel: 22
+      stepLevels: 5
+      amount: -0.01
+      percent: 0
+  - source: {fileID: 11400000, guid: 458f51fc674b4e47b4f1a6dec3ac5039, type: 2}
+    surfaceCost: 2
+    minimumLevel: 3
+    minimumTier: 0
+    weightAtLevelOne: 4
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 1
+      environment: 0
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: a9db24da63424eff859a3e6d6dc62ce5, type: 2}
+    surfaceCost: 2
+    minimumLevel: 4
+    minimumTier: 0
+    weightAtLevelOne: 5
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 0
+      environment: 1
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: 7e27ebbfe0cb4b3ab6e7d5683ff577e9, type: 2}
+    surfaceCost: 1
+    minimumLevel: 5
+    minimumTier: 0
+    weightAtLevelOne: 2
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 0
+      combat: 0
+      speed: 0
+      environment: 0
+      resource: 1
+    modifiers: []
+  - source: {fileID: 11400000, guid: 0de91977dd79446d9662682f102e4b80, type: 2}
+    surfaceCost: 1
+    minimumLevel: 3
+    minimumTier: 0
+    weightAtLevelOne: 8
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 0
+    fallbackPressure:
+      movement: 0
+      combat: 1
+      speed: 0
+      environment: 1
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: 72b825326e3d49eb9e59f60d77a78273, type: 2}
+    dropPercent: 80
+    surfaceCost: 1
+    minimumLevel: 12
+    minimumTier: 0
+    weightAtLevelOne: 8
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 0
+      combat: 2
+      speed: 0
+      environment: 0
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: c517979abdbf4a0babc2b54881a62b95, type: 2}
+    dropPercent: 90
+    surfaceCost: 1
+    minimumLevel: 16
+    minimumTier: 0
+    weightAtLevelOne: 6
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 0
+      combat: 3
+      speed: 0
+      environment: 0
+      resource: 0
+    modifiers:
+    - enabled: 1
+      parameter: 10
+      formula: 2
+      startLevel: 16
+      capLevel: 36
+      stepLevels: 5
+      amount: -0.05
+      percent: 0
+  - source: {fileID: 11400000, guid: ee267eb14b49443ca227dd7a0572b60f, type: 2}
+    surfaceCost: 5
+    minimumLevel: 18
+    minimumTier: 0
+    weightAtLevelOne: 8
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 2
+      combat: 0
+      speed: 1
+      environment: 1
+      resource: 0
+    modifiers:
+    - enabled: 1
+      parameter: 21
+      formula: 1
+      startLevel: 18
+      capLevel: 28
+      stepLevels: 5
+      amount: 0.05
+      percent: 0
+  - source: {fileID: 11400000, guid: ec15faffd7fc5df5a9a0835c2692b4f8, type: 2}
+    dropPercent: 100
+    variantId: sentry_laser
+    weaponOverride: {fileID: 11400000, guid: 6550bb843a2544458cdfa289ccb9e96b, type: 2}
+    surfaceCost: 1
+    minimumLevel: 19
+    minimumTier: 1
+    weightAtLevelOne: 1
+    weightPerLevel: 1
+    maximumWeight: 10
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 0
+      combat: 1
+      speed: 0
+      environment: 0
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: 4c8a88b44f0d494884cb97968d3fc79c, type: 2}
+    surfaceCost: 2
+    minimumLevel: 12
+    minimumTier: 0
+    weightAtLevelOne: 7
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 0
+      environment: 1
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: 3992ccbc6d225887b496ce90cffc967d, type: 2}
+    surfaceCost: 3
+    minimumLevel: 14
+    minimumTier: 0
+    weightAtLevelOne: 9
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 1
+      combat: 2
+      speed: 0
+      environment: 0
+      resource: 0
+    exterior: {fileID: 11400000, guid: 8bdf9bac155b4fb1aff664d26fa10315, type: 2}
+    variantId: vespa
+    weaponOverride: {fileID: 11400000, guid: f39c2ed2a71a4cb58ccb80b590c65224, type: 2}
+    dropPercent: 0
+    modifiers:
+    - enabled: 1
+      parameter: 17
+      formula: 2
+      startLevel: 14
+      capLevel: 34
+      stepLevels: 10
+      amount: 0.2
+      percent: 0
+  - source: {fileID: 11400000, guid: f30a5cbf1b8f4f17a947c742481fc872, type: 2}
+    dropPercent: 0
+    surfaceCost: 1
+    minimumLevel: 15
+    minimumTier: 0
+    weightAtLevelOne: 4
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 0
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 0
+      environment: 0
+      resource: 0
+  - source: {fileID: 11400000, guid: 038bf020041b4606856a10eb31afdf23, type: 2}
+    dropPercent: 0
+    surfaceCost: 2
+    minimumLevel: 16
+    minimumTier: 0
+    weightAtLevelOne: 4
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 0
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 0
+      environment: 0
+      resource: 0
+  - source: {fileID: 11400000, guid: eb46add7ac174e3db62dc33ebd0388a3, type: 2}
+    dropPercent: 55
+    surfaceCost: 3
+    minimumLevel: 15
+    minimumTier: 0
+    weightAtLevelOne: 11
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 0
+      combat: 1
+      speed: 0
+      environment: 0
+      resource: 0
+    modifiers:
+    - enabled: 1
+      parameter: 5
+      formula: 2
+      startLevel: 15
+      capLevel: 39
+      stepLevels: 8
+      amount: 1
+      percent: 0
+  - source: {fileID: 11400000, guid: d0a39a2857684903a0b4832852be6701, type: 2}
+    dropPercent: 55
+    surfaceCost: 4
+    minimumLevel: 18
+    minimumTier: 0
+    weightAtLevelOne: 11
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 0
+      combat: 1
+      speed: 0
+      environment: 0
+      resource: 0
+    modifiers:
+    - enabled: 1
+      parameter: 5
+      formula: 2
+      startLevel: 18
+      capLevel: 42
+      stepLevels: 8
+      amount: 1
+      percent: 0
+  - source: {fileID: 11400000, guid: 7d8f0d84e1d945a28c419d1ac6db0c5c, type: 2}
+    dropPercent: 55
+    surfaceCost: 4
+    minimumLevel: 21
+    minimumTier: 0
+    weightAtLevelOne: 11
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 0
+      combat: 1
+      speed: 0
+      environment: 0
+      resource: 0
+    modifiers:
+    - enabled: 1
+      parameter: 5
+      formula: 2
+      startLevel: 21
+      capLevel: 45
+      stepLevels: 8
+      amount: 1
+      percent: 0
+  - source: {fileID: 11400000, guid: 5823888e06db4a63ada808ee847e52a5, type: 2}
+    dropPercent: 55
+    surfaceCost: 5
+    minimumLevel: 22
+    minimumTier: 0
+    weightAtLevelOne: 11
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 0
+      combat: 1
+      speed: 0
+      environment: 0
+      resource: 0
+    modifiers:
+    - enabled: 1
+      parameter: 5
+      formula: 2
+      startLevel: 22
+      capLevel: 46
+      stepLevels: 8
+      amount: 1
+      percent: 0
+  - source: {fileID: 11400000, guid: 0b491c2ecf505c26bd0870ce5620c889, type: 2}
+    dropPercent: 55
+    surfaceCost: 6
+    minimumLevel: 28
+    minimumTier: 0
+    weightAtLevelOne: 7
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 0
+      combat: 1
+      speed: 0
+      environment: 0
+      resource: 0
+    modifiers:
+    - enabled: 1
+      parameter: 5
+      formula: 2
+      startLevel: 28
+      capLevel: 46
+      stepLevels: 8
+      amount: 1
+      percent: 0
+    - enabled: 1
+      parameter: 42
+      formula: 2
+      startLevel: 28
+      capLevel: 48
+      stepLevels: 10
+      amount: 1
+      percent: 0
+  - source: {fileID: 11400000, guid: 420e42be7edc542f858ee61f222479f6, type: 2}
+    requiredHazards:
+    - tracker
+    dropPercent: 20
+    surfaceCost: 1
+    minimumLevel: 30
+    minimumTier: 1
+    weightAtLevelOne: 13
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 0
+      combat: 1
+      speed: 0
+      environment: 0
+      resource: 0
+  - source: {fileID: 11400000, guid: 338e674818105580b69ea4edf0ab2287, type: 2}
+    requiredHazards:
+    - sentry_drone
+    - tracker
+    dropPercent: 20
+    surfaceCost: 2
+    minimumLevel: 35
+    minimumTier: 1
+    weightAtLevelOne: 16
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 0
+      combat: 1
+      speed: 0
+      environment: 0
+      resource: 0
+  - source: {fileID: 11400000, guid: e01ece4c384e55eab4b66ec3d7ca8ebf, type: 2}
+    requiredHazards:
+    - sentry_drone
+    dropPercent: 20
+    surfaceCost: 1
+    minimumLevel: 32
+    minimumTier: 1
+    weightAtLevelOne: 11
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 0
+      combat: 1
+      speed: 0
+      environment: 0
+      resource: 0
+  - source: {fileID: 11400000, guid: cbc7d67f85795578af09422823297194, type: 2}
+    surfaceCost: 2
+    minimumLevel: 17
+    minimumTier: 0
+    weightAtLevelOne: 7
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 0
+      environment: 1
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: 863df8c8e4145bd2814cc3a213b291ed, type: 2}
+    surfaceCost: 2
+    minimumLevel: 17
+    minimumTier: 0
+    weightAtLevelOne: 9
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 0
+      environment: 1
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: 71d75f9d5b0152fa9aad5998db814a5a, type: 2}
+    surfaceCost: 4
+    minimumLevel: 22
+    minimumTier: 0
+    weightAtLevelOne: 8
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 0
+      environment: 1
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: 7848bdeca3095aac9099532836b7eb5b, type: 2}
+    surfaceCost: 4
+    minimumLevel: 20
+    minimumTier: 0
+    weightAtLevelOne: 10
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 0
+      environment: 1
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: ce5d4b21b91d57c192c658d8c2fd08f0, type: 2}
+    surfaceCost: 5
+    minimumLevel: 24
+    minimumTier: 0
+    weightAtLevelOne: 11
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 0
+      environment: 1
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: 4345e27e8a2659c7bd3393cfe2b1a1e2, type: 2}
+    surfaceCost: 3
+    minimumLevel: 19
+    minimumTier: 0
+    weightAtLevelOne: 8
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 0
+      environment: 1
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: 41429f7955155ebaa88b8a25666e3378, type: 2}
+    surfaceCost: 4
+    minimumLevel: 23
+    minimumTier: 0
+    weightAtLevelOne: 8
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 0
+      environment: 1
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: 8768341a978b512abbe133a410367d9a, type: 2}
+    surfaceCost: 5
+    minimumLevel: 26
+    minimumTier: 0
+    weightAtLevelOne: 10
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 0
+      environment: 1
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: f8877743f697556c8a3dfc5325fce161, type: 2}
+    surfaceCost: 2
+    minimumLevel: 18
+    minimumTier: 0
+    weightAtLevelOne: 9
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 0
+      environment: 1
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: 8472e97cf6485314b45e7b54d05fbf3a, type: 2}
+    surfaceCost: 1
+    minimumLevel: 17
+    minimumTier: 0
+    weightAtLevelOne: 7
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 0
+      environment: 1
+      resource: 0
+    modifiers: []
+  - source: {fileID: 11400000, guid: ddfada89da5c5a2c9f693fc026276d4b, type: 2}
+    surfaceCost: 2
+    minimumLevel: 18
+    minimumTier: 0
+    weightAtLevelOne: 8
+    weightPerLevel: 0
+    maximumWeight: 0
+    maximumPerSegment: 1
+    cooldownSegments: 1
+    fallbackPressure:
+      movement: 1
+      combat: 0
+      speed: 0
+      environment: 1
+      resource: 0
+    modifiers: []

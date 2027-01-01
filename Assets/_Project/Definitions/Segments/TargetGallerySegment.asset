@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2aa13d79805833a48a95a198b516d787, type: 3}
+  m_Name: TargetGallerySegment
+  m_EditorClassIdentifier: SphereCorridor.Runtime::SphereCorridor.Corridor.CorridorSegmentDefinition
+  segmentId: target_gallery
+  length: 40
+  prefab: {fileID: 1528875980870426878, guid: 3deb83a81d6a8dc4d91c76c1ad63e635, type: 3}
+  blueprint: {fileID: 11400000, guid: 26b9fedd7e8f2d143b940b8272de757e, type: 2}
+  entryProfile:
+    profileId: standard
+    width: 12
+    floorElevation: 0
+    permittedTransitionClasses:
+    - standard
+  exitProfile:
+    profileId: standard
+    width: 12
+    floorElevation: 0
+    permittedTransitionClasses:
+    - standard
+  challenge:
+    movement: 0.2
+    combat: 0.9
+    speed: 0
+    environment: 0
+    resource: 0
+  tags:
+  - combat
+  - target_gallery
+  sockets: []
+  minimumTier: 0
+  maximumTier: 3
+  selectionWeight: 1.75
+  requiredUnlocks: []
+  minimumAppearances: 1
+  maximumAppearances: 3
+  cooldownSegments: 1
+  allowedFollowingSegmentIds:
+  - clear_straight
+  - block_slalom
+  - combat_gap
+  - arrival_bay
+  prohibitedFollowingSegmentIds: []
+  adjacencyExclusions: []

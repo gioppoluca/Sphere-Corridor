@@ -1,0 +1,78 @@
+fileFormatVersion: 2
+guid: 560c9660e96340c092daa976b6edd6c0
+ModelImporter:
+  serializedVersion: 24200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CarbonSteel
+    second: {fileID: 2100000, guid: 7ee6b999852c592ab00d14cacce00ab8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BrushedAlloy
+    second: {fileID: 2100000, guid: c6db85fc969b5441a1da6e62208f6df5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Titanium
+    second: {fileID: 2100000, guid: 7d7a2be187de58178899eb3c3b4775b4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SentryBeacon
+    second: {fileID: 2100000, guid: f45e3a7cb09f53a1aa941aa7a0737446, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: AmberCircuit
+    second: {fileID: 2100000, guid: ece79ac05e5b58af82960986a99e266e, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    isReadable: 0
+    clipAnimations: []
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+  meshes:
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 0
+    importVisibility: 0
+    importBlendShapes: 0
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    indexFormat: 0
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  animationType: 0
+  avatarSetup: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

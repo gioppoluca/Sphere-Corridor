@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac139a78fa7c4244b941c6d00e8b5ed1, type: 3}
+  m_Name: StandardBonuses
+  m_EditorClassIdentifier: SphereCorridor.Runtime::SphereCorridor.Progression.BonusCatalog
+  laserWeapon: {fileID: 11400000, guid: 101cdc0e134a4acd8eae89e75efe402f, type: 2}
+  spreadDegrees: 24
+  growthPerLevel: 12
+  maximumChance: 90
+  entries:
+  - id: repair
+    label: Riparazione
+    kind: 0
+    amount: 2
+    capacity: 2
+    levelTransfer: 0
+    minimumLevel: 3
+    weight: 3
+    model: {fileID: 919132149155446097, guid: a3416f8c2c9f4618a19b3083cd414021, type: 3}
+    modifiers: []
+  - id: shield
+    label: Scudo
+    kind: 1
+    amount: 3
+    capacity: 6
+    levelTransfer: 0
+    minimumLevel: 3
+    weight: 3
+    model: {fileID: 919132149155446097, guid: 6182cacfd6f74fc1bff420a24dd9014e, type: 3}
+    modifiers: []
+  - id: laser
+    label: Laser
+    kind: 2
+    amount: 12
+    capacity: 24
+    levelTransfer: 1
+    minimumLevel: 3
+    weight: 2
+    model: {fileID: 919132149155446097, guid: 252ea2de097a44bdbdd0bfeab04c2395, type: 3}
+    modifiers:
+    - enabled: 1
+      parameter: 28
+      formula: 2
+      startLevel: 3
+      capLevel: 23
+      stepLevels: 5
+      amount: 2
+      percent: 0
+  - id: spread
+    label: Tiro obliquo
+    kind: 3
+    amount: 18
+    capacity: 36
+    levelTransfer: 1
+    minimumLevel: 3
+    weight: 2
+    model: {fileID: 919132149155446097, guid: 69460c90d5bc4c91b1dda1e805a47be9, type: 3}
+    modifiers: []
+  - id: broadside
+    label: Laser laterale
+    kind: 4
+    amount: 5
+    capacity: 10
+    levelTransfer: 1
+    minimumLevel: 26
+    weight: 2
+    model: {fileID: 919132149155446097, guid: 901e6c62bb204f9baf406f52dc1aafda, type: 3}
+    modifiers: []

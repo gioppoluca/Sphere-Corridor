@@ -1,0 +1,171 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f73f9e210184bb7b5e3ff0e04dd20c1, type: 3}
+  m_Name: StandardCampaign
+  m_EditorClassIdentifier: SphereCorridor.Runtime::SphereCorridor.Corridor.Generation.CampaignProfile
+  version: 1
+  difficulties:
+  - pressurePercent: 85
+    carryLives: 0
+    animateHazards: 1
+    showHazardWarnings: 1
+    showHazardTimers: 1
+    maxRegions: 1
+    maxExits: 2
+  - pressurePercent: 100
+    carryLives: 0
+    animateHazards: 1
+    showHazardWarnings: 0
+    showHazardTimers: 0
+    maxRegions: 4
+    maxExits: 6
+  - pressurePercent: 115
+    carryLives: 1
+    animateHazards: 1
+    showHazardWarnings: 0
+    showHazardTimers: 0
+    maxRegions: 4
+    maxExits: 6
+  - pressurePercent: 130
+    carryLives: 1
+    animateHazards: 1
+    showHazardWarnings: 0
+    showHazardTimers: 0
+    maxRegions: 4
+    maxExits: 6
+  moods:
+  - id: balanced
+    quietWeight: 1
+    preferredAccent: ice
+    themes:
+    - id: traversal
+      weight: 1
+  - id: tense
+    quietWeight: 0
+    preferredAccent: copper
+    themes:
+    - id: traversal
+      weight: 1
+  - id: calm
+    quietWeight: 6
+    preferredAccent: mint
+    themes:
+    - id: traversal
+      weight: 1
+  themes:
+  - id: traversal
+    sector: standard
+    version: 13
+    minimumLevel: 1
+    minimumTier: 0
+    enemyPercent: 20
+    hazards:
+    - id: firing_window
+      weight: 1
+    - id: flush_panel
+      weight: 1
+    - id: hull_breach
+      weight: 1
+    - id: plasma_immune_block
+      weight: 1
+    - id: freight_case
+      weight: 1
+    - id: breakaway_rail
+      weight: 1
+    - id: closing_wall_trap
+      weight: 1
+    - id: retracting_gate
+      weight: 1
+    - id: gap
+      weight: 1
+    - id: damage_tile
+      weight: 1
+    - id: slippery_tile
+      weight: 1
+    - id: propulsion_tile
+      weight: 1
+    - id: fragile_deck
+      weight: 1
+    - id: shield_disruptor_tile
+      weight: 1
+    - id: noisy_panel
+      weight: 1
+    - id: brake_tile
+      weight: 1
+    - id: launcher_tile
+      weight: 1
+    - id: return_block
+      weight: 1
+    - id: spike_deck
+      weight: 1
+    - id: folding_deck
+      weight: 1
+    - id: pulse_fence
+      weight: 1
+    - id: switch_fence
+      weight: 1
+    - id: rising_saw
+      weight: 1
+    - id: sliding_saw
+      weight: 1
+    - id: rolling_crusher
+      weight: 1
+    - id: smoke_vent
+      weight: 1
+    - id: return_panel
+      weight: 1
+    - id: phase_deck
+      weight: 1
+    enemies:
+    - id: support_drone
+      weight: 1
+    - id: coordinator
+      weight: 1
+    - id: scout
+      weight: 1
+    - id: ram_tracker
+      weight: 1
+    - id: tracker
+      weight: 1
+    - id: weaver
+      weight: 1
+    - id: bulwark
+      weight: 1
+    - id: phase_core
+      weight: 1
+    - id: vespa
+      weight: 1
+    - id: sentry_laser
+      weight: 1
+    - id: sentry_drone
+      weight: 1
+    - id: turret_pulse
+      weight: 1
+    - id: turret_burst
+      weight: 1
+    situations:
+    - id: standard
+      weight: 6
+    - id: quiet_entry
+      weight: 2
+    - id: quiet_exit
+      weight: 2
+    visuals:
+    - id: ice
+      weight: 1
+    - id: copper
+      weight: 1
+    - id: mint
+      weight: 1
+    - id: violet
+      weight: 1
+    separateFamilies: 0

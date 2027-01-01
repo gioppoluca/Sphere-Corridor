@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d698df151bad4745b7128e7bcad1c773, type: 3}
+  m_Name: CorridorCatalog
+  m_EditorClassIdentifier: SphereCorridor.Runtime::SphereCorridor.Corridor.CorridorSegmentCatalog
+  definitions:
+  - {fileID: 11400000, guid: 63d3b41ee4199b94abd3f2323b17ce88, type: 2}
+  - {fileID: 11400000, guid: 3f369ce15ad5c944eb6e3d357e047ad4, type: 2}
+  - {fileID: 11400000, guid: ec19313d50769144da54bfc962a3621d, type: 2}
+  - {fileID: 11400000, guid: e8ed5b3b4e48c7f42879f7e21b7a95bd, type: 2}
+  - {fileID: 11400000, guid: 61f2b400ecda5a3a8e058d78af9564b5, type: 2}
+  - {fileID: 11400000, guid: 7e411f0baaa9553d8e91d80516a6a807, type: 2}

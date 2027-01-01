@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfc4caf7af9c9a74faa94bcc5af7c3cc, type: 3}
+  m_Name: HullBreach
+  m_EditorClassIdentifier: SphereCorridor.Runtime::SphereCorridor.Corridor.Grid.BoundaryTileDefinition
+  stableId: hull_breach
+  boundaryKind: 2
+  prefabOverride: {fileID: 0}
+  fallbackShape: 0
+  material: {fileID: 2100000, guid: 8b6c7008700bf874ea01150d6b489423, type: 2}
+  height: 1.2
+  thickness: 0.5
+  blocksActors: 0
+  blocksProjectiles: 0
+  mergeAdjacentCells: 1
+  panelHealth: {fileID: 0}
+  panelMaterial: {fileID: 0}
+  openingSignal: {fileID: 2100000, guid: 7b847ae9865453b9bc69d0aae3b29d5f, type: 2}
+  breachCue: {fileID: 8300000, guid: 9a45ff3daf7b462a93ebc722ab3d3126, type: 3}
+  latchDepth: 0

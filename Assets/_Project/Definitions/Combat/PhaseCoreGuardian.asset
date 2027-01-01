@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3ec50ebfd395719a6a66de3756eaaf0, type: 3}
+  m_Name: PhaseCoreGuardian
+  m_EditorClassIdentifier: SphereCorridor.Runtime::SphereCorridor.Enemies.SentryDefinition
+  weapon: {fileID: 11400000, guid: 4f88f6e9aa734469bc4d082768ea1c3f, type: 2}
+  impactType: {fileID: 11400000, guid: 42fa22d8185c55eea496bd12f2694f4c, type: 2}
+  warningMaterial: {fileID: 2100000, guid: f45e3a7cb09f53a1aa941aa7a0737446, type: 2}
+  contactDamage: 0
+  detectionRange: 40
+  patrolRadius: 3.45
+  patrolSpeed: 1.2
+  minimumShotDistance: 2
+  style: 3
+  huntGraph: {fileID: 11400004, guid: 36a1c3893f4956bf843f3aea3d8ea8d6, type: 2}

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6507900fb4f454fb885019cc507ca66, type: 3}
+  m_Name: PulseLibrary
+  m_EditorClassIdentifier: SphereCorridor.Runtime::SphereCorridor.Combat.PulseLibrary
+  lightRibbon: {fileID: 2100000, guid: ae46a4a0ef3d489fafd652de11b4bf2a, type: 2}
+  sonic:
+    speed: 32
+    tint: {r: 0.21, g: 0.97, b: 0.88, a: 0.84}
+    tiers:
+    - {width: 0.095, length: 1.5, sparks: 5}
+    - {width: 0.11, length: 1.9, sparks: 8}
+    - {width: 0.125, length: 2.3, sparks: 11}
+  bolt:
+    speed: 48
+    tint: {r: 1, g: 0.51, b: 0.19, a: 0.92}
+    tiers:
+    - {width: 0.14, length: 2.1, sparks: 4}
+    - {width: 0.21, length: 2.6, sparks: 7}
+    - {width: 0.28, length: 3.1, sparks: 10}
+  ringRadius: 0.29
+  ringSpacing: 0.52

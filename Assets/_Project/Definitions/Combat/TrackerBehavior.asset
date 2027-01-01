@@ -1,0 +1,1919 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-2512432922600114852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b27bb6d9a2c8d540a10dff10acc543e, type: 3}
+  m_Name: TrackerBehavior Debug Info
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphDebugInfo
+  m_CodeBreakPointsList: []
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bad8f2220607dac4db5082ff333fafb8, type: 3}
+  m_Name: TrackerBehavior
+  m_EditorClassIdentifier: 
+  Blackboard: {fileID: 11400001}
+  m_Description: Sentry and Tracker priorities, evaluated once per physics sample.
+  m_Nodes:
+  - rid: 2000
+  - rid: 2100
+  - rid: 2200
+  - rid: 2300
+  - rid: 2400
+  - rid: 2500
+  - rid: 2600
+  - rid: 2700
+  - rid: 2800
+  - rid: 2900
+  - rid: 3000
+  - rid: 3100
+  m_VersionTimestamp: 639343420285331961
+  m_SerializedVersion: 3
+  m_DebugInfo: {fileID: -2512432922600114852}
+  m_RuntimeGraph: {fileID: 11400004}
+  AssetID:
+    m_Value0: 13787287846484418870
+    m_Value1: 15467769316777803652
+  Story:
+    Story: 
+    StoryVariableNames: []
+    Variables: []
+  m_NodeModelsInfo:
+  - Name: On Start
+    Story: 
+    RuntimeTypeString: Unity.Behavior.Start, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 3335272451348827663
+      m_Value1: 11549843281177505721
+    Variables: []
+    NamedChildren: []
+    IsPlaceholder: 0
+  - Name: Try In Order
+    Story: 
+    RuntimeTypeString: Unity.Behavior.SelectorComposite, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 11477120919463386923
+      m_Value1: 7730102824742023565
+    Variables: []
+    NamedChildren: []
+    IsPlaceholder: 0
+  - Name: Choose Hunt Response
+    Story: 'If [Signal] choose [Response] for [Decision]'
+    RuntimeTypeString: SphereCorridor.Enemies.ChooseHuntAction, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 10468538508123094839
+      m_Value1: 11168647445817131399
+    Variables:
+    - Name: Signal
+      Type:
+        m_SerializableType: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+      Tooltip: 
+    - Name: Response
+      Type:
+        m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      Tooltip: 
+    - Name: Decision
+      Type:
+        m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      Tooltip: 
+    NamedChildren: []
+    IsPlaceholder: 0
+  m_Blackboards: []
+  m_MainBlackboardAuthoringAsset: {fileID: 11400001}
+  m_CommandBuffer:
+    m_Commands: []
+  m_SubgraphsInfo: []
+  m_BlackboardMissingManagedRef: 0
+  m_GraphMissingManagedRef: 0
+  m_HasMissingTypeInManagedRef: 0
+  m_EnumDependencyCache:
+    Entries:
+    - EnumTypeId: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime
+      SignatureHash: 228d716682f617a4592a5871cc920e7a
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 1001
+      type: {class: 'TypedVariableModel`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 4131319091341573200
+          m_Value1: 5059512890103135668
+        Name: Recovering
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 1002
+      type: {class: 'TypedVariableModel`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 5788624831906196965
+          m_Value1: 17921932766306620331
+        Name: AtRest
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 1003
+      type: {class: 'TypedVariableModel`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 12706276449299452685
+          m_Value1: 5023585756264381056
+        Name: ReturnRequired
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 1004
+      type: {class: 'TypedVariableModel`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 3410198601142236427
+          m_Value1: 7268428053839284141
+        Name: RamReady
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 1005
+      type: {class: 'TypedVariableModel`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 6798999009764126845
+          m_Value1: 589423724742354863
+        Name: Confirmed
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 1006
+      type: {class: 'TypedVariableModel`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 6440089008754411064
+          m_Value1: 1830203657843065261
+        Name: Visible
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 1007
+      type: {class: 'TypedVariableModel`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 1465306031545883494
+          m_Value1: 14130198576526056877
+        Name: LastSeen
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 1008
+      type: {class: 'TypedVariableModel`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 18255657494027042304
+          m_Value1: 2246749739986648211
+        Name: Alarm
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 1009
+      type: {class: 'TypedVariableModel`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 12420864787995952320
+          m_Value1: 13406187817612304801
+        Name: AllyReport
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 1010
+      type: {class: 'TypedVariableModel`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 10111117683003854446
+          m_Value1: 9341909907312110264
+        Name: Decision
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 2000
+      type: {class: StartNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 0, y: 0}
+        ID:
+          m_Value0: 4204500614239872056
+          m_Value1: 2690057097020441242
+        Parents: []
+        PortModels:
+        - rid: 2002
+        NodeType:
+          m_SerializableType: Unity.Behavior.Start, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 3335272451348827663
+          m_Value1: 11549843281177505721
+        m_FieldValues: []
+        Repeat: 0
+        AllowMultipleRepeatsPerTick: 0
+    - rid: 2002
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 2000
+        m_Connections:
+        - rid: 2101
+    - rid: 2100
+      type: {class: CompositeNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 0, y: 160}
+        ID:
+          m_Value0: 12491246573471876038
+          m_Value1: 360753434430868662
+        Parents: []
+        PortModels:
+        - rid: 2101
+        - rid: 2102
+        NodeType:
+          m_SerializableType: Unity.Behavior.SelectorComposite, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 11477120919463386923
+          m_Value1: 7730102824742023565
+        m_FieldValues: []
+    - rid: 2101
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 2100
+        m_Connections:
+        - rid: 2002
+    - rid: 2102
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 2100
+        m_Connections:
+        - rid: 2201
+        - rid: 2301
+        - rid: 2401
+        - rid: 2501
+        - rid: 2601
+        - rid: 2701
+        - rid: 2801
+        - rid: 2901
+        - rid: 3001
+        - rid: 3101
+    - rid: 2200
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: -1440, y: 350}
+        ID:
+          m_Value0: 13786811024311439556
+          m_Value1: 1963283715994624927
+        Parents: []
+        PortModels:
+        - rid: 2201
+        - rid: 2202
+        NodeType:
+          m_SerializableType: SphereCorridor.Enemies.ChooseHuntAction, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 10468538508123094839
+          m_Value1: 11168647445817131399
+        m_FieldValues:
+        - rid: 2210
+        - rid: 2211
+        - rid: 2212
+    - rid: 2201
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 2200
+        m_Connections:
+        - rid: 2102
+    - rid: 2202
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 2200
+        m_Connections: []
+    - rid: 2210
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Signal
+        Type:
+          m_SerializableType: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 2220
+        LinkedVariable:
+          rid: 1001
+    - rid: 2211
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Response
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 2221
+        LinkedVariable:
+          rid: -2
+    - rid: 2212
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Decision
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 2222
+        LinkedVariable:
+          rid: 1010
+    - rid: 2220
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 2221
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 8
+    - rid: 2222
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 2300
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: -1080, y: 350}
+        ID:
+          m_Value0: 14076907697078054894
+          m_Value1: 3514336434212700824
+        Parents: []
+        PortModels:
+        - rid: 2301
+        - rid: 2302
+        NodeType:
+          m_SerializableType: SphereCorridor.Enemies.ChooseHuntAction, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 10468538508123094839
+          m_Value1: 11168647445817131399
+        m_FieldValues:
+        - rid: 2310
+        - rid: 2311
+        - rid: 2312
+    - rid: 2301
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 2300
+        m_Connections:
+        - rid: 2102
+    - rid: 2302
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 2300
+        m_Connections: []
+    - rid: 2310
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Signal
+        Type:
+          m_SerializableType: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 2320
+        LinkedVariable:
+          rid: 1002
+    - rid: 2311
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Response
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 2321
+        LinkedVariable:
+          rid: -2
+    - rid: 2312
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Decision
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 2322
+        LinkedVariable:
+          rid: 1010
+    - rid: 2320
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 2321
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 2322
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 2400
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: -720, y: 350}
+        ID:
+          m_Value0: 10110700397961993804
+          m_Value1: 14511523729579793036
+        Parents: []
+        PortModels:
+        - rid: 2401
+        - rid: 2402
+        NodeType:
+          m_SerializableType: SphereCorridor.Enemies.ChooseHuntAction, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 10468538508123094839
+          m_Value1: 11168647445817131399
+        m_FieldValues:
+        - rid: 2410
+        - rid: 2411
+        - rid: 2412
+    - rid: 2401
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 2400
+        m_Connections:
+        - rid: 2102
+    - rid: 2402
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 2400
+        m_Connections: []
+    - rid: 2410
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Signal
+        Type:
+          m_SerializableType: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 2420
+        LinkedVariable:
+          rid: 1003
+    - rid: 2411
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Response
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 2421
+        LinkedVariable:
+          rid: -2
+    - rid: 2412
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Decision
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 2422
+        LinkedVariable:
+          rid: 1010
+    - rid: 2420
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 2421
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 5
+    - rid: 2422
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 2500
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: -360, y: 350}
+        ID:
+          m_Value0: 16308828758770744299
+          m_Value1: 10170561000451145356
+        Parents: []
+        PortModels:
+        - rid: 2501
+        - rid: 2502
+        NodeType:
+          m_SerializableType: SphereCorridor.Enemies.ChooseHuntAction, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 10468538508123094839
+          m_Value1: 11168647445817131399
+        m_FieldValues:
+        - rid: 2510
+        - rid: 2511
+        - rid: 2512
+    - rid: 2501
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 2500
+        m_Connections:
+        - rid: 2102
+    - rid: 2502
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 2500
+        m_Connections: []
+    - rid: 2510
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Signal
+        Type:
+          m_SerializableType: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 2520
+        LinkedVariable:
+          rid: 1004
+    - rid: 2511
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Response
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 2521
+        LinkedVariable:
+          rid: -2
+    - rid: 2512
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Decision
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 2522
+        LinkedVariable:
+          rid: 1010
+    - rid: 2520
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 2521
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 7
+    - rid: 2522
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 2600
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 0, y: 350}
+        ID:
+          m_Value0: 16600174033810660855
+          m_Value1: 14325344830021002431
+        Parents: []
+        PortModels:
+        - rid: 2601
+        - rid: 2602
+        NodeType:
+          m_SerializableType: SphereCorridor.Enemies.ChooseHuntAction, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 10468538508123094839
+          m_Value1: 11168647445817131399
+        m_FieldValues:
+        - rid: 2610
+        - rid: 2611
+        - rid: 2612
+    - rid: 2601
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 2600
+        m_Connections:
+        - rid: 2102
+    - rid: 2602
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 2600
+        m_Connections: []
+    - rid: 2610
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Signal
+        Type:
+          m_SerializableType: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 2620
+        LinkedVariable:
+          rid: 1005
+    - rid: 2611
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Response
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 2621
+        LinkedVariable:
+          rid: -2
+    - rid: 2612
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Decision
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 2622
+        LinkedVariable:
+          rid: 1010
+    - rid: 2620
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 2621
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 3
+    - rid: 2622
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 2700
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 360, y: 350}
+        ID:
+          m_Value0: 672062530162137204
+          m_Value1: 7019982526709495473
+        Parents: []
+        PortModels:
+        - rid: 2701
+        - rid: 2702
+        NodeType:
+          m_SerializableType: SphereCorridor.Enemies.ChooseHuntAction, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 10468538508123094839
+          m_Value1: 11168647445817131399
+        m_FieldValues:
+        - rid: 2710
+        - rid: 2711
+        - rid: 2712
+    - rid: 2701
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 2700
+        m_Connections:
+        - rid: 2102
+    - rid: 2702
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 2700
+        m_Connections: []
+    - rid: 2710
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Signal
+        Type:
+          m_SerializableType: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 2720
+        LinkedVariable:
+          rid: 1006
+    - rid: 2711
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Response
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 2721
+        LinkedVariable:
+          rid: -2
+    - rid: 2712
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Decision
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 2722
+        LinkedVariable:
+          rid: 1010
+    - rid: 2720
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 2721
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 2
+    - rid: 2722
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 2800
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 720, y: 350}
+        ID:
+          m_Value0: 3340098819097806620
+          m_Value1: 16770726713215167153
+        Parents: []
+        PortModels:
+        - rid: 2801
+        - rid: 2802
+        NodeType:
+          m_SerializableType: SphereCorridor.Enemies.ChooseHuntAction, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 10468538508123094839
+          m_Value1: 11168647445817131399
+        m_FieldValues:
+        - rid: 2810
+        - rid: 2811
+        - rid: 2812
+    - rid: 2801
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 2800
+        m_Connections:
+        - rid: 2102
+    - rid: 2802
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 2800
+        m_Connections: []
+    - rid: 2810
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Signal
+        Type:
+          m_SerializableType: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 2820
+        LinkedVariable:
+          rid: 1007
+    - rid: 2811
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Response
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 2821
+        LinkedVariable:
+          rid: -2
+    - rid: 2812
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Decision
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 2822
+        LinkedVariable:
+          rid: 1010
+    - rid: 2820
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 2821
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 4
+    - rid: 2822
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 2900
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 1080, y: 350}
+        ID:
+          m_Value0: 11626185725688804366
+          m_Value1: 3972609526245861559
+        Parents: []
+        PortModels:
+        - rid: 2901
+        - rid: 2902
+        NodeType:
+          m_SerializableType: SphereCorridor.Enemies.ChooseHuntAction, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 10468538508123094839
+          m_Value1: 11168647445817131399
+        m_FieldValues:
+        - rid: 2910
+        - rid: 2911
+        - rid: 2912
+    - rid: 2901
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 2900
+        m_Connections:
+        - rid: 2102
+    - rid: 2902
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 2900
+        m_Connections: []
+    - rid: 2910
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Signal
+        Type:
+          m_SerializableType: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 2920
+        LinkedVariable:
+          rid: 1008
+    - rid: 2911
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Response
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 2921
+        LinkedVariable:
+          rid: -2
+    - rid: 2912
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Decision
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 2922
+        LinkedVariable:
+          rid: 1010
+    - rid: 2920
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 2921
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 1
+    - rid: 2922
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 3000
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 1440, y: 350}
+        ID:
+          m_Value0: 10615967020230802086
+          m_Value1: 17437800963979169967
+        Parents: []
+        PortModels:
+        - rid: 3001
+        - rid: 3002
+        NodeType:
+          m_SerializableType: SphereCorridor.Enemies.ChooseHuntAction, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 10468538508123094839
+          m_Value1: 11168647445817131399
+        m_FieldValues:
+        - rid: 3010
+        - rid: 3011
+        - rid: 3012
+    - rid: 3001
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 3000
+        m_Connections:
+        - rid: 2102
+    - rid: 3002
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 3000
+        m_Connections: []
+    - rid: 3010
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Signal
+        Type:
+          m_SerializableType: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 3020
+        LinkedVariable:
+          rid: 1009
+    - rid: 3011
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Response
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 3021
+        LinkedVariable:
+          rid: -2
+    - rid: 3012
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Decision
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 3022
+        LinkedVariable:
+          rid: 1010
+    - rid: 3020
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 3021
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 9
+    - rid: 3022
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 3100
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 1800, y: 350}
+        ID:
+          m_Value0: 5644219933293606622
+          m_Value1: 8925217174466702009
+        Parents: []
+        PortModels:
+        - rid: 3101
+        - rid: 3102
+        NodeType:
+          m_SerializableType: SphereCorridor.Enemies.ChooseHuntAction, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 10468538508123094839
+          m_Value1: 11168647445817131399
+        m_FieldValues:
+        - rid: 3110
+        - rid: 3111
+        - rid: 3112
+    - rid: 3101
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 3100
+        m_Connections:
+        - rid: 2102
+    - rid: 3102
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 3100
+        m_Connections: []
+    - rid: 3110
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Signal
+        Type:
+          m_SerializableType: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 3120
+        LinkedVariable:
+          rid: -2
+    - rid: 3111
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Response
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 3121
+        LinkedVariable:
+          rid: -2
+    - rid: 3112
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Decision
+        Type:
+          m_SerializableType: SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 3122
+        LinkedVariable:
+          rid: 1010
+    - rid: 3120
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 1
+    - rid: 3121
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 5
+    - rid: 3122
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+--- !u!114 &11400001
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dd922ae02c94c87a66e46a10a7319b9, type: 3}
+  m_Name: TrackerBehavior Blackboard
+  m_EditorClassIdentifier: 
+  AssetID:
+    m_Value0: 13787287846484418870
+    m_Value1: 15467769316777803652
+  m_Variables:
+  - rid: 1000
+  - rid: 1001
+  - rid: 1002
+  - rid: 1003
+  - rid: 1004
+  - rid: 1005
+  - rid: 1006
+  - rid: 1007
+  - rid: 1008
+  - rid: 1009
+  - rid: 1010
+  m_VersionTimestamp: 639342214000000000
+  m_CommandBuffer:
+    m_Commands: []
+  m_RuntimeBlackboardAsset: {fileID: 11400002}
+  references:
+    version: 2
+    RefIds:
+    - rid: 1000
+      type: {class: 'TypedVariableModel`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 1001
+      type: {class: 'TypedVariableModel`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 4131319091341573200
+          m_Value1: 5059512890103135668
+        Name: Recovering
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 1002
+      type: {class: 'TypedVariableModel`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 5788624831906196965
+          m_Value1: 17921932766306620331
+        Name: AtRest
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 1003
+      type: {class: 'TypedVariableModel`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 12706276449299452685
+          m_Value1: 5023585756264381056
+        Name: ReturnRequired
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 1004
+      type: {class: 'TypedVariableModel`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 3410198601142236427
+          m_Value1: 7268428053839284141
+        Name: RamReady
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 1005
+      type: {class: 'TypedVariableModel`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 6798999009764126845
+          m_Value1: 589423724742354863
+        Name: Confirmed
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 1006
+      type: {class: 'TypedVariableModel`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 6440089008754411064
+          m_Value1: 1830203657843065261
+        Name: Visible
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 1007
+      type: {class: 'TypedVariableModel`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 1465306031545883494
+          m_Value1: 14130198576526056877
+        Name: LastSeen
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 1008
+      type: {class: 'TypedVariableModel`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 18255657494027042304
+          m_Value1: 2246749739986648211
+        Name: Alarm
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 1009
+      type: {class: 'TypedVariableModel`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 12420864787995952320
+          m_Value1: 13406187817612304801
+        Name: AllyReport
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 1010
+      type: {class: 'TypedVariableModel`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 10111117683003854446
+          m_Value1: 9341909907312110264
+        Name: Decision
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: 0
+--- !u!114 &11400002
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c02bb70996b49eba31d0c206e28da24, type: 3}
+  m_Name: TrackerBehavior Blackboard
+  m_EditorClassIdentifier: 
+  VersionTimestamp: 639342214000000000
+  AssetID:
+    m_Value0: 13787287846484418870
+    m_Value1: 15467769316777803652
+  m_Blackboard:
+    m_Variables:
+    - rid: 1000
+    - rid: 1001
+    - rid: 1002
+    - rid: 1003
+    - rid: 1004
+    - rid: 1005
+    - rid: 1006
+    - rid: 1007
+    - rid: 1008
+    - rid: 1009
+    - rid: 1010
+  m_SharedBlackboardVariableGuids: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1000
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 0}
+    - rid: 1001
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 4131319091341573200
+          m_Value1: 5059512890103135668
+        Name: Recovering
+        m_Value: 0
+    - rid: 1002
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 5788624831906196965
+          m_Value1: 17921932766306620331
+        Name: AtRest
+        m_Value: 0
+    - rid: 1003
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 12706276449299452685
+          m_Value1: 5023585756264381056
+        Name: ReturnRequired
+        m_Value: 0
+    - rid: 1004
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 3410198601142236427
+          m_Value1: 7268428053839284141
+        Name: RamReady
+        m_Value: 0
+    - rid: 1005
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 6798999009764126845
+          m_Value1: 589423724742354863
+        Name: Confirmed
+        m_Value: 0
+    - rid: 1006
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 6440089008754411064
+          m_Value1: 1830203657843065261
+        Name: Visible
+        m_Value: 0
+    - rid: 1007
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1465306031545883494
+          m_Value1: 14130198576526056877
+        Name: LastSeen
+        m_Value: 0
+    - rid: 1008
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 18255657494027042304
+          m_Value1: 2246749739986648211
+        Name: Alarm
+        m_Value: 0
+    - rid: 1009
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 12420864787995952320
+          m_Value1: 13406187817612304801
+        Name: AllyReport
+        m_Value: 0
+    - rid: 1010
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 10111117683003854446
+          m_Value1: 9341909907312110264
+        Name: Decision
+        m_Value: 0
+--- !u!114 &11400003
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b27bb6d9a2c8d540a10dff10acc543e, type: 3}
+  m_Name: TrackerBehavior Debug Info
+  m_EditorClassIdentifier: 
+  m_CodeBreakPointsList: []
+--- !u!114 &11400004
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db920e62f70f420bb33c771449926fa4, type: 3}
+  m_Name: TrackerBehavior
+  m_EditorClassIdentifier: 
+  Graphs:
+  - rid: 1100
+  m_DebugInfo: {fileID: -2512432922600114852}
+  m_WasCompileWithPlaceholderNode: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 1000
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 0}
+    - rid: 1001
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 4131319091341573200
+          m_Value1: 5059512890103135668
+        Name: Recovering
+        m_Value: 0
+    - rid: 1002
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 5788624831906196965
+          m_Value1: 17921932766306620331
+        Name: AtRest
+        m_Value: 0
+    - rid: 1003
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 12706276449299452685
+          m_Value1: 5023585756264381056
+        Name: ReturnRequired
+        m_Value: 0
+    - rid: 1004
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 3410198601142236427
+          m_Value1: 7268428053839284141
+        Name: RamReady
+        m_Value: 0
+    - rid: 1005
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 6798999009764126845
+          m_Value1: 589423724742354863
+        Name: Confirmed
+        m_Value: 0
+    - rid: 1006
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 6440089008754411064
+          m_Value1: 1830203657843065261
+        Name: Visible
+        m_Value: 0
+    - rid: 1007
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1465306031545883494
+          m_Value1: 14130198576526056877
+        Name: LastSeen
+        m_Value: 0
+    - rid: 1008
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 18255657494027042304
+          m_Value1: 2246749739986648211
+        Name: Alarm
+        m_Value: 0
+    - rid: 1009
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 12420864787995952320
+          m_Value1: 13406187817612304801
+        Name: AllyReport
+        m_Value: 0
+    - rid: 1010
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 10111117683003854446
+          m_Value1: 9341909907312110264
+        Name: Decision
+        m_Value: 0
+    - rid: 1100
+      type: {class: BehaviorGraphModule, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        AuthoringAssetID:
+          m_Value0: 13787287846484418870
+          m_Value1: 15467769316777803652
+        m_DebugInfo: {fileID: -2512432922600114852}
+        BlackboardReference:
+          rid: 1101
+        BlackboardGroupReferences: []
+        Root:
+          rid: 2000
+        m_VersionTimestamp: 639343420285331961
+    - rid: 1101
+      type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        m_Blackboard:
+          rid: 1102
+        m_Source: {fileID: 11400002}
+    - rid: 1102
+      type: {class: Blackboard, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        m_Variables:
+        - rid: 1000
+        - rid: 1001
+        - rid: 1002
+        - rid: 1003
+        - rid: 1004
+        - rid: 1005
+        - rid: 1006
+        - rid: 1007
+        - rid: 1008
+        - rid: 1009
+        - rid: 1010
+    - rid: 2000
+      type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        ID:
+          m_Value0: 4204500614239872056
+          m_Value1: 2690057097020441242
+        Graph:
+          rid: 1100
+        m_Parent:
+          rid: -2
+        m_Child:
+          rid: 2100
+        Repeat: 0
+        AllowMultipleRepeatsPerTick: 0
+    - rid: 2100
+      type: {class: SelectorComposite, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        ID:
+          m_Value0: 12491246573471876038
+          m_Value1: 360753434430868662
+        Graph:
+          rid: 1100
+        m_Parent:
+          rid: 2000
+        m_Children:
+        - rid: 2200
+        - rid: 2300
+        - rid: 2400
+        - rid: 2500
+        - rid: 2600
+        - rid: 2700
+        - rid: 2800
+        - rid: 2900
+        - rid: 3000
+        - rid: 3100
+        m_RegisteredObservers: []
+    - rid: 2200
+      type: {class: ChooseHuntAction, ns: SphereCorridor.Enemies, asm: SphereCorridor.Runtime}
+      data:
+        ID:
+          m_Value0: 13786811024311439556
+          m_Value1: 1963283715994624927
+        Graph:
+          rid: 1100
+        m_Parent:
+          rid: 2100
+        Signal:
+          rid: 1001
+        Response:
+          rid: 2221
+        Decision:
+          rid: 1010
+    - rid: 2221
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 8
+    - rid: 2300
+      type: {class: ChooseHuntAction, ns: SphereCorridor.Enemies, asm: SphereCorridor.Runtime}
+      data:
+        ID:
+          m_Value0: 14076907697078054894
+          m_Value1: 3514336434212700824
+        Graph:
+          rid: 1100
+        m_Parent:
+          rid: 2100
+        Signal:
+          rid: 1002
+        Response:
+          rid: 2321
+        Decision:
+          rid: 1010
+    - rid: 2321
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 2400
+      type: {class: ChooseHuntAction, ns: SphereCorridor.Enemies, asm: SphereCorridor.Runtime}
+      data:
+        ID:
+          m_Value0: 10110700397961993804
+          m_Value1: 14511523729579793036
+        Graph:
+          rid: 1100
+        m_Parent:
+          rid: 2100
+        Signal:
+          rid: 1003
+        Response:
+          rid: 2421
+        Decision:
+          rid: 1010
+    - rid: 2421
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 5
+    - rid: 2500
+      type: {class: ChooseHuntAction, ns: SphereCorridor.Enemies, asm: SphereCorridor.Runtime}
+      data:
+        ID:
+          m_Value0: 16308828758770744299
+          m_Value1: 10170561000451145356
+        Graph:
+          rid: 1100
+        m_Parent:
+          rid: 2100
+        Signal:
+          rid: 1004
+        Response:
+          rid: 2521
+        Decision:
+          rid: 1010
+    - rid: 2521
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 7
+    - rid: 2600
+      type: {class: ChooseHuntAction, ns: SphereCorridor.Enemies, asm: SphereCorridor.Runtime}
+      data:
+        ID:
+          m_Value0: 16600174033810660855
+          m_Value1: 14325344830021002431
+        Graph:
+          rid: 1100
+        m_Parent:
+          rid: 2100
+        Signal:
+          rid: 1005
+        Response:
+          rid: 2621
+        Decision:
+          rid: 1010
+    - rid: 2621
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 3
+    - rid: 2700
+      type: {class: ChooseHuntAction, ns: SphereCorridor.Enemies, asm: SphereCorridor.Runtime}
+      data:
+        ID:
+          m_Value0: 672062530162137204
+          m_Value1: 7019982526709495473
+        Graph:
+          rid: 1100
+        m_Parent:
+          rid: 2100
+        Signal:
+          rid: 1006
+        Response:
+          rid: 2721
+        Decision:
+          rid: 1010
+    - rid: 2721
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 2
+    - rid: 2800
+      type: {class: ChooseHuntAction, ns: SphereCorridor.Enemies, asm: SphereCorridor.Runtime}
+      data:
+        ID:
+          m_Value0: 3340098819097806620
+          m_Value1: 16770726713215167153
+        Graph:
+          rid: 1100
+        m_Parent:
+          rid: 2100
+        Signal:
+          rid: 1007
+        Response:
+          rid: 2821
+        Decision:
+          rid: 1010
+    - rid: 2821
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 4
+    - rid: 2900
+      type: {class: ChooseHuntAction, ns: SphereCorridor.Enemies, asm: SphereCorridor.Runtime}
+      data:
+        ID:
+          m_Value0: 11626185725688804366
+          m_Value1: 3972609526245861559
+        Graph:
+          rid: 1100
+        m_Parent:
+          rid: 2100
+        Signal:
+          rid: 1008
+        Response:
+          rid: 2921
+        Decision:
+          rid: 1010
+    - rid: 2921
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 1
+    - rid: 3000
+      type: {class: ChooseHuntAction, ns: SphereCorridor.Enemies, asm: SphereCorridor.Runtime}
+      data:
+        ID:
+          m_Value0: 10615967020230802086
+          m_Value1: 17437800963979169967
+        Graph:
+          rid: 1100
+        m_Parent:
+          rid: 2100
+        Signal:
+          rid: 1009
+        Response:
+          rid: 3021
+        Decision:
+          rid: 1010
+    - rid: 3021
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 9
+    - rid: 3100
+      type: {class: ChooseHuntAction, ns: SphereCorridor.Enemies, asm: SphereCorridor.Runtime}
+      data:
+        ID:
+          m_Value0: 5644219933293606622
+          m_Value1: 8925217174466702009
+        Graph:
+          rid: 1100
+        m_Parent:
+          rid: 2100
+        Signal:
+          rid: 3120
+        Response:
+          rid: 3121
+        Decision:
+          rid: 1010
+    - rid: 3120
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 1
+    - rid: 3121
+      type: {class: 'BlackboardVariable`1[[SphereCorridor.Enemies.HuntPhase, SphereCorridor.Runtime]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 5

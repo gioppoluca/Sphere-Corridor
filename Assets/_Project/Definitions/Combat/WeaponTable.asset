@@ -1,0 +1,257 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c9b3c996d4a49b5ba3198f4a614e2b3, type: 3}
+  m_Name: WeaponTable
+  m_EditorClassIdentifier: SphereCorridor.Runtime::SphereCorridor.Combat.WeaponTable
+  rows:
+  - stableId: player_plasma_pulse
+    damageType: {fileID: 11400000, guid: e0dc00d5cb090ba449fe315a6e4ba6d2, type: 2}
+    damage: 1
+    fireMode: 2
+    fireInterval: 0.25
+    burstShotCount: 3
+    burstShotInterval: 0.08
+    projectilePrefab: {fileID: 917769997302060220, guid: 997a55ee1c972eb46bb63b80224b7df5, type: 3}
+    trajectory: {fileID: 11400000, guid: 23c40574b3964744685c61c5bc327746, type: 2}
+    projectileSpeed: 24
+    projectileLifetime: 2
+    riskBonus: 0
+    minimumWarning: 0
+    instantBeam: 0
+    tracer: {fileID: 2100000, guid: c3dbc99f9a9653d6bfd1b27a2476b67b, type: 2}
+  - stableId: player_laser
+    damageType: {fileID: 11400000, guid: e0dc00d5cb090ba449fe315a6e4ba6d2, type: 2}
+    damage: 1
+    fireMode: 2
+    fireInterval: 0.25
+    burstShotCount: 3
+    burstShotInterval: 0.08
+    projectilePrefab: {fileID: 917769997302060220, guid: 997a55ee1c972eb46bb63b80224b7df5, type: 3}
+    trajectory: {fileID: 11400000, guid: 23c40574b3964744685c61c5bc327746, type: 2}
+    projectileSpeed: 24
+    projectileLifetime: 0.11
+    riskBonus: 0
+    minimumWarning: 0
+    instantBeam: 1
+    beamRange: 48
+    beamMaterial: {fileID: 2100000, guid: c3dbc99f9a9653d6bfd1b27a2476b67b, type: 2}
+    tracer: {fileID: 2100000, guid: 36578411981d5136aa95e5359ce81527, type: 2}
+  - stableId: sentry_pulse
+    damageType: {fileID: 11400000, guid: e0dc00d5cb090ba449fe315a6e4ba6d2, type: 2}
+    damage: 1
+    fireMode: 0
+    fireInterval: 1.2
+    burstShotCount: 3
+    burstShotInterval: 0.08
+    projectilePrefab: {fileID: 917769997302060220, guid: d5eed085b3175733a7d173ec9ad0fcb3, type: 3}
+    trajectory: {fileID: 11400000, guid: 23c40574b3964744685c61c5bc327746, type: 2}
+    projectileSpeed: 11
+    projectileLifetime: 2
+    riskBonus: 0
+    minimumWarning: 0.75
+    instantBeam: 0
+  - stableId: sentry_laser_beam
+    damageType: {fileID: 11400000, guid: e0dc00d5cb090ba449fe315a6e4ba6d2, type: 2}
+    damage: 1
+    fireMode: 0
+    fireInterval: 1.65
+    burstShotCount: 3
+    burstShotInterval: 0.08
+    projectilePrefab: {fileID: 917769997302060220, guid: d5eed085b3175733a7d173ec9ad0fcb3, type: 3}
+    trajectory: {fileID: 11400000, guid: 23c40574b3964744685c61c5bc327746, type: 2}
+    projectileSpeed: 11
+    projectileLifetime: 0.11
+    riskBonus: 2
+    minimumWarning: 1.2
+    instantBeam: 1
+    beamRange: 14
+    beamMaterial: {fileID: 2100000, guid: f45e3a7cb09f53a1aa941aa7a0737446, type: 2}
+  - stableId: turret_pulse_weapon
+    damageType: {fileID: 11400000, guid: e0dc00d5cb090ba449fe315a6e4ba6d2, type: 2}
+    damage: 1
+    fireMode: 0
+    fireInterval: 1.6
+    burstShotCount: 1
+    burstShotInterval: 0.12
+    projectilePrefab: {fileID: 917769997302060220, guid: d5eed085b3175733a7d173ec9ad0fcb3, type: 3}
+    trajectory: {fileID: 11400000, guid: 23c40574b3964744685c61c5bc327746, type: 2}
+    projectileSpeed: 12
+    projectileLifetime: 2
+    riskBonus: 0
+    minimumWarning: 0.9
+    instantBeam: 0
+  - stableId: turret_burst_weapon
+    damageType: {fileID: 11400000, guid: e0dc00d5cb090ba449fe315a6e4ba6d2, type: 2}
+    damage: 1
+    fireMode: 1
+    fireInterval: 1.6
+    burstShotCount: 3
+    burstShotInterval: 0.12
+    projectilePrefab: {fileID: 917769997302060220, guid: d5eed085b3175733a7d173ec9ad0fcb3, type: 3}
+    trajectory: {fileID: 11400000, guid: 23c40574b3964744685c61c5bc327746, type: 2}
+    projectileSpeed: 12
+    projectileLifetime: 2
+    riskBonus: 2
+    minimumWarning: 0.9
+    instantBeam: 0
+  - stableId: guardian_pulse
+    damageType: {fileID: 11400000, guid: e0dc00d5cb090ba449fe315a6e4ba6d2, type: 2}
+    damage: 1
+    fireMode: 0
+    fireInterval: 1.8
+    burstShotCount: 3
+    burstShotInterval: 0.08
+    projectilePrefab: {fileID: 917769997302060220, guid: d5eed085b3175733a7d173ec9ad0fcb3, type: 3}
+    trajectory: {fileID: 11400000, guid: 23c40574b3964744685c61c5bc327746, type: 2}
+    projectileSpeed: 11
+    projectileLifetime: 4
+    riskBonus: 0
+    minimumWarning: 1.1
+    instantBeam: 0
+  - stableId: vespa_sting
+    damageType: {fileID: 11400000, guid: e0dc00d5cb090ba449fe315a6e4ba6d2, type: 2}
+    damage: 1
+    fireMode: 1
+    fireInterval: 3.2
+    burstShotCount: 11
+    burstShotInterval: 0.08
+    projectilePrefab: {fileID: 917769997302060220, guid: d5eed085b3175733a7d173ec9ad0fcb3, type: 3}
+    trajectory: {fileID: 11400000, guid: 23c40574b3964744685c61c5bc327746, type: 2}
+    projectileSpeed: 13
+    projectileLifetime: 1.2
+    riskBonus: 1
+    minimumWarning: 0.82
+    instantBeam: 0
+  - stableId: web_bolt
+    extras:
+      bonus: 0
+      percent: 0
+      additionalEffects:
+      - {fileID: 11400000, guid: 78bb8ed541494309a7e014e652103a59, type: 2}
+    damageType: {fileID: 11400000, guid: e0dc00d5cb090ba449fe315a6e4ba6d2, type: 2}
+    damage: 1
+    fireMode: 0
+    fireInterval: 1.65
+    burstShotCount: 3
+    burstShotInterval: 0.08
+    projectilePrefab: {fileID: 917769997302060220, guid: d5eed085b3175733a7d173ec9ad0fcb3, type: 3}
+    trajectory: {fileID: 11400000, guid: 23c40574b3964744685c61c5bc327746, type: 2}
+    projectileSpeed: 15
+    projectileLifetime: 3
+    riskBonus: 1
+    minimumWarning: 0.85
+    instantBeam: 0
+    pattern: 1
+    slowTime: 1.15
+    lockTime: 0.65
+  - stableId: seeker_missile
+    damageType: {fileID: 11400000, guid: e0dc00d5cb090ba449fe315a6e4ba6d2, type: 2}
+    damage: 1
+    fireMode: 0
+    fireInterval: 2.6
+    burstShotCount: 3
+    burstShotInterval: 0.08
+    projectilePrefab: {fileID: 917769997302060220, guid: d5eed085b3175733a7d173ec9ad0fcb3, type: 3}
+    trajectory: {fileID: 11400000, guid: 23c40574b3964744685c61c5bc327746, type: 2}
+    projectileSpeed: 9
+    projectileLifetime: 4.5
+    riskBonus: 2
+    minimumWarning: 1
+    instantBeam: 0
+    pattern: 2
+    turnRate: 44
+    trackingTime: 1.35
+  - stableId: radial_laser
+    damageType: {fileID: 11400000, guid: e0dc00d5cb090ba449fe315a6e4ba6d2, type: 2}
+    damage: 1
+    fireMode: 0
+    fireInterval: 2.75
+    burstShotCount: 3
+    burstShotInterval: 0.08
+    projectilePrefab: {fileID: 917769997302060220, guid: d5eed085b3175733a7d173ec9ad0fcb3, type: 3}
+    trajectory: {fileID: 11400000, guid: 23c40574b3964744685c61c5bc327746, type: 2}
+    projectileSpeed: 11
+    projectileLifetime: 0.11
+    riskBonus: 3
+    minimumWarning: 1.2
+    instantBeam: 1
+    beamRange: 40
+    beamMaterial: {fileID: 2100000, guid: f45e3a7cb09f53a1aa941aa7a0737446, type: 2}
+    pattern: 3
+    rays: 12
+  - stableId: tracker_pulse
+    damageType: {fileID: 11400000, guid: e0dc00d5cb090ba449fe315a6e4ba6d2, type: 2}
+    damage: 1
+    fireMode: 0
+    fireInterval: 1.95
+    burstShotCount: 3
+    burstShotInterval: 0.08
+    projectilePrefab: {fileID: 917769997302060220, guid: d5eed085b3175733a7d173ec9ad0fcb3, type: 3}
+    trajectory: {fileID: 11400000, guid: 23c40574b3964744685c61c5bc327746, type: 2}
+    projectileSpeed: 9
+    projectileLifetime: 2
+    riskBonus: 0
+    minimumWarning: 1.02
+    instantBeam: 0
+  - stableId: broadside_laser
+    damageType: {fileID: 11400000, guid: e0dc00d5cb090ba449fe315a6e4ba6d2, type: 2}
+    damage: 3
+    fireMode: 2
+    fireInterval: 0.12
+    burstShotCount: 3
+    burstShotInterval: 0.08
+    projectilePrefab: {fileID: 917769997302060220, guid: 997a55ee1c972eb46bb63b80224b7df5, type: 3}
+    trajectory: {fileID: 11400000, guid: 23c40574b3964744685c61c5bc327746, type: 2}
+    projectileSpeed: 24
+    projectileLifetime: 0.08
+    riskBonus: 0
+    minimumWarning: 0
+    instantBeam: 1
+    beamRange: 16
+    beamMaterial: {fileID: 2100000, guid: c3dbc99f9a9653d6bfd1b27a2476b67b, type: 2}
+  - stableId: player_wave
+    damageType: {fileID: 11400000, guid: e0dc00d5cb090ba449fe315a6e4ba6d2, type: 2}
+    damage: 1
+    fireMode: 2
+    fireInterval: 0.54
+    burstShotCount: 3
+    burstShotInterval: 0.08
+    projectilePrefab: {fileID: 917769997302060220, guid: 997a55ee1c972eb46bb63b80224b7df5, type: 3}
+    trajectory: {fileID: 11400000, guid: 23c40574b3964744685c61c5bc327746, type: 2}
+    projectileSpeed: 17
+    projectileLifetime: 1.28
+    riskBonus: 0
+    minimumWarning: 0
+    instantBeam: 0
+    pattern: 4
+    waveWidth: 1.55
+    tracer: {fileID: 2100000, guid: e5d2fa0c0f7e5c8d9599568102383127, type: 2}
+  - stableId: player_missile
+    damageType: {fileID: 11400000, guid: e0dc00d5cb090ba449fe315a6e4ba6d2, type: 2}
+    damage: 2
+    fireMode: 2
+    fireInterval: 0.88
+    burstShotCount: 3
+    burstShotInterval: 0.08
+    projectilePrefab: {fileID: 917769997302060220, guid: 997a55ee1c972eb46bb63b80224b7df5, type: 3}
+    trajectory: {fileID: 11400000, guid: 23c40574b3964744685c61c5bc327746, type: 2}
+    projectileSpeed: 18
+    projectileLifetime: 1.85
+    riskBonus: 0
+    minimumWarning: 0
+    instantBeam: 0
+    pattern: 2
+    turnRate: 108
+    trackingTime: 1.2
+    acquisitionRange: 21
+    acquisitionAngle: 34
+    tracer: {fileID: 2100000, guid: f6dc5a184369510293248f7a12e88d0f, type: 2}

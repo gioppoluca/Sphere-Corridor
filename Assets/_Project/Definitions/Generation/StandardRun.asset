@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fc66af220922e04bab68a6ed820a783, type: 3}
+  m_Name: StandardRun
+  m_EditorClassIdentifier: SphereCorridor.Runtime::SphereCorridor.Corridor.CorridorRunDefinition
+  useGeneratedCourse: 1
+  levelNumber: 11
+  levelProfile: {fileID: 11400000, guid: f0617c7a6fcc540da130bf558f073ecc, type: 2}
+  layout: {fileID: 11400000, guid: 6e3bef116ced59c781632d245f85fa4c, type: 2}
+  traversal: {fileID: 11400000, guid: 173569201bbd5d44bff0b3c61a1d6f8a, type: 2}
+  junctions: {fileID: 11400000, guid: 66fe636fdff54bde87d1489781e8c182, type: 2}
+  campaign: {fileID: 11400000, guid: 4383d0658885430182ab1abe0bc0d42a, type: 2}
+  splitGuideLength: 6
+  splitLateralThreshold: 0.25
+  doorThreshold: 3
+  bridgeProjection: {fileID: 2100000, guid: ab4755a5dfb64489b42a06460d4190c4, type: 2}
+  splitDeck: {fileID: 2100000, guid: d57f3fea9a5b522e8ca987484a54db0d, type: 2}
+  splitFrame: {fileID: 2100000, guid: 7ee6b999852c592ab00d14cacce00ab8, type: 2}
+  splitGuide: {fileID: 2100000, guid: c3dbc99f9a9653d6bfd1b27a2476b67b, type: 2}
+  splitWarning: {fileID: 2100000, guid: 7b847ae9865453b9bc69d0aae3b29d5f, type: 2}
+  arena:
+    hull: {fileID: 11400000, guid: ec15faffd7fc5df5a9a0835c2692b4f8, type: 2}
+    patrol: {fileID: 11400000, guid: 69ea3f49b5d44c439c0c4d1c31722b81, type: 2}
+    midHealth: {fileID: 11400000, guid: 09d77688730c4561903cecddce72b1f5, type: 2}
+    finalHealth: {fileID: 11400000, guid: ceb10bcf92c04687b71782336788593a, type: 2}
+    midRisk: 6
+    finalRisk: 10
+    movementSpeed: 8
+    modelScale: 1.65
+    phaseThreshold: 0.5
+    phasePause: 1
+    phaseRadius: 0.65
+    rotationFromLevel: 15
+    rotationStep: 5
+    challengers:
+    - model: {fileID: 11400000, guid: eb46add7ac174e3db62dc33ebd0388a3, type: 2}
+      tactics: {fileID: 11400000, guid: 8228da02494f44d6978fdcb16a366f65, type: 2}
+    - model: {fileID: 11400000, guid: d0a39a2857684903a0b4832852be6701, type: 2}
+      tactics: {fileID: 11400000, guid: 0cf50d6b9d6e4096b415948a62ef996b, type: 2}
+    - model: {fileID: 11400000, guid: 7d8f0d84e1d945a28c419d1ac6db0c5c, type: 2}
+      tactics: {fileID: 11400000, guid: 2b7755057086413d9c61921ef1835329, type: 2}
+    midModifiers: []
+    finalModifiers:
+    - enabled: 1
+      parameter: 5
+      formula: 2
+      startLevel: 5
+      capLevel: 25
+      stepLevels: 5
+      amount: 1
+      percent: 0
+  recording: {fileID: 0}
+  seed: 2201
+  generatorVersion: 2
+  contentVersion: 3
+  segmentCount: 12
+  difficultyTier: 1
+  repeatForDevelopment: 0
+  unlockedContentIds: []

@@ -12,27 +12,36 @@ namespace SphereCorridor.Movement
         [Header("Body")]
         [SerializeField, Min(0.1f)] private float sphereRadius = 0.6f;
 
-        [Header("Horizontal speed")]
+        [Header("Forward and reverse speed")]
+#if UNITY_EDITOR
+        [SaintsField.ValidateInput(nameof(ValidationMessage), order = -1)]
+#endif
         [SerializeField, Min(0f)] private float cruiseSpeed = 7f;
         [SerializeField, Min(0f)] private float maximumSpeed = 11f;
         [SerializeField, Min(0f)] private float reverseSpeedMagnitude = 2.5f;
         [SerializeField, Min(0f)] private float inputDeadZone = 0.1f;
 
-        [Header("Horizontal response")]
+        [Header("Acceleration and braking")]
         [SerializeField, Min(0.01f)] private float forwardAcceleration = 18f;
         [SerializeField, Min(0.01f)] private float brakeDeceleration = 24f;
         [SerializeField, Min(0.01f)] private float returnToCruiseAcceleration = 10f;
         [SerializeField, Range(0f, 1f)] private float airControlMultiplier = 0.45f;
 
-        [Header("Lateral response")]
+        [Header("Lateral movement")]
         [SerializeField, Min(0f)] private float maximumLateralSpeed = 5f;
         [SerializeField, Min(0.01f)] private float lateralAcceleration = 22f;
+
+        [Header("Visual shell")]
+        [Tooltip("Side lean in degrees at full lateral speed. Zero keeps the axle level.")]
+        [SerializeField, Range(0f, 20f)] private float maximumShellLean = 10f;
 
         [Header("Jump")]
         [SerializeField, Min(0.01f)] private float jumpLaunchSpeed = 9.5f;
         [SerializeField, Tooltip("Use a negative value so gravity accelerates downward.")]
         private float gravity = -25f;
         [SerializeField, Min(1f)] private float releasedJumpGravityMultiplier = 2.2f;
+
+        [Header("Jump forgiveness")]
         [SerializeField, Min(0f)] private float coyoteTime = 0.1f;
         [SerializeField, Min(0f)] private float jumpBufferTime = 0.12f;
 
@@ -53,6 +62,7 @@ namespace SphereCorridor.Movement
         public float AirControlMultiplier => airControlMultiplier;
         public float MaximumLateralSpeed => maximumLateralSpeed;
         public float LateralAcceleration => lateralAcceleration;
+        public float MaximumShellLean => maximumShellLean;
         public float JumpLaunchSpeed => jumpLaunchSpeed;
         public float Gravity => gravity;
         public float ReleasedJumpGravityMultiplier => releasedJumpGravityMultiplier;
@@ -109,5 +119,9 @@ namespace SphereCorridor.Movement
             lateralAcceleration = Mathf.Max(0.01f, lateralAcceleration);
             gravity = Mathf.Min(gravity, -0.01f);
         }
+
+#if UNITY_EDITOR
+        private string ValidationMessage => IsValid(out string reason) ? string.Empty : reason;
+#endif
     }
 }

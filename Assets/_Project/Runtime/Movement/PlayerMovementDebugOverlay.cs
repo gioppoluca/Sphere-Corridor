@@ -12,6 +12,16 @@ namespace SphereCorridor.Movement
         [SerializeField] private PlayerMovementMotor motor;
         [SerializeField] private CorridorSegmentStreamer segmentStreamer;
 
+        private PlayerInputReader input;
+
+        private void Start()
+        {
+            if (motor != null)
+            {
+                input = motor.GetComponent<PlayerInputReader>();
+            }
+        }
+
         /// <summary>
         /// Assigns the generated player motor displayed by the overlay.
         /// </summary>
@@ -34,20 +44,34 @@ namespace SphereCorridor.Movement
                 return;
             }
 
-            GUILayout.BeginArea(new Rect(20f, 20f, 470f, 250f), GUI.skin.box);
-            GUILayout.Label("M2 COMBAT LAB — STREAMED CORRIDOR");
-            GUILayout.Label($"Forward speed:    {motor.CurrentSpeed,6:F2} m/s");
-            GUILayout.Label($"Target speed:     {motor.TargetSpeed,6:F2} m/s");
-            GUILayout.Label($"Lateral speed:   {motor.LateralSpeed,6:F2} m/s");
-            GUILayout.Label($"Vertical speed:   {motor.VerticalSpeed,6:F2} m/s");
-            GUILayout.Label($"Speed input:      {motor.HorizontalInput,6:F2}");
-            GUILayout.Label($"Lateral input:    {motor.LateralInput,6:F2}");
-            GUILayout.Label($"Grounded:         {motor.IsGrounded}");
-            GUILayout.Label($"Live segments:     {segmentStreamer?.ActiveSegmentCount ?? 0}");
-            GUILayout.Label($"Current type:      {segmentStreamer?.CurrentSegmentId ?? "unavailable"}");
-            GUILayout.Label("Arrows / WASD: speed and lateral movement   Space: jump");
-            GUILayout.Label("Gamepad: left stick or triggers move   A: jump   X/RB: fire");
-            GUILayout.Label("Keyboard fire: Left Mouse / Left Ctrl");
+            if (segmentStreamer != null && !string.IsNullOrEmpty(segmentStreamer.FailureReason))
+            {
+                GUI.Box(new Rect(20f, 20f, Screen.width - 40f, 80f),
+                    $"CORRIDOR STOPPED\n{segmentStreamer.FailureReason}");
+                return;
+            }
+
+            // The combat panel starts at y=280. Keep all lab statistics above it.
+            GUILayout.BeginArea(new Rect(20f, 20f, Mathf.Min(1280f, Screen.width - 40f), 250f), GUI.skin.box);
+            GUILayout.Label("MOVEMENT & CORRIDOR");
+            GUILayout.Label($"Forward: {motor.CurrentSpeed:F2} m/s    Target: {motor.TargetSpeed:F2} m/s    " +
+                            $"Lateral: {motor.LateralSpeed:F2} m/s    Vertical: {motor.VerticalSpeed:F2} m/s    Lean: {motor.ShellLeanDegrees:F1} deg");
+            GUILayout.Label($"Speed input: {motor.HorizontalInput:F2}    Lateral input: {motor.LateralInput:F2}    " +
+                            $"Grounded: {motor.IsGrounded}");
+            if (segmentStreamer != null)
+            {
+                GUILayout.Label($"Live segments: {segmentStreamer.ActiveSegmentCount}    Current type: {segmentStreamer.CurrentSegmentId}    " +
+                                $"Run seed / plan: {segmentStreamer.RunSeed} / {segmentStreamer.PlannedSegmentCount} entries");
+                GUILayout.Label($"Created total: {segmentStreamer.CreatedSegmentCount}    Position: {segmentStreamer.CurrentSegmentNumber}/{segmentStreamer.PlannedSegmentCount}    Progress: {segmentStreamer.Progress:P0}");
+                GUILayout.Label(segmentStreamer.Route == null ? $"Plan: {segmentStreamer.PlanSequence}" :
+                    segmentStreamer.RunIdentity);
+            }
+
+            if (input != null && input.Prompts != null)
+            {
+                GUILayout.Label(input.IsRebinding ? "Waiting for input... Esc to cancel" : input.Prompts.Text);
+            }
+
             GUILayout.EndArea();
         }
     }

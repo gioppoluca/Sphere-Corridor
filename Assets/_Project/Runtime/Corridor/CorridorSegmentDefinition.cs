@@ -41,6 +41,26 @@ namespace SphereCorridor.Corridor
         public float Speed => speed;
         public float Environment => environment;
         public float Resource => resource;
+
+        /// <summary>
+        /// Creates the five independent pressure values used when a later generator
+        /// compares a segment with a level beat. Keeping the values separate avoids
+        /// treating, for example, a difficult jump and a difficult firefight as the
+        /// same kind of challenge.
+        /// </summary>
+        public SegmentChallengeVector(
+            float movementPressure,
+            float combatPressure,
+            float speedPressure,
+            float environmentPressure,
+            float resourcePressure)
+        {
+            movement = Mathf.Max(0f, movementPressure);
+            combat = Mathf.Max(0f, combatPressure);
+            speed = Mathf.Max(0f, speedPressure);
+            environment = Mathf.Max(0f, environmentPressure);
+            resource = Mathf.Max(0f, resourcePressure);
+        }
     }
 
     /// <summary>
@@ -65,6 +85,8 @@ namespace SphereCorridor.Corridor
         public float ConnectorSafetyDistance => connectorSafetyDistance;
     }
 
+    public enum CorridorSegmentRole { Traversal, Start, Exit }
+
     /// <summary>
     /// Immutable authored metadata for one segment type. Runtime instances refer to
     /// this asset but never write run state back into it.
@@ -73,7 +95,15 @@ namespace SphereCorridor.Corridor
     public sealed class CorridorSegmentDefinition : ScriptableObject
     {
         [Header("Identity and geometry")]
-        [SerializeField] private string segmentId = "movement_training";
+#if UNITY_EDITOR
+        [SaintsField.ValidateInput(nameof(ValidationMessage), order = -1)]
+#endif
+        [SerializeField] private string segmentId = string.Empty;
+        [SerializeField] private CorridorSegmentRole role;
+        [SerializeField] private GameObject endBulkhead;
+
+        public CorridorSegmentRole Role => role;
+        public GameObject EndBulkhead => endBulkhead;
         [SerializeField, Min(1f)] private float length = 40f;
         [SerializeField] private GameObject prefab;
         [SerializeField] private SegmentBlueprintDefinition blueprint;
@@ -84,7 +114,7 @@ namespace SphereCorridor.Corridor
 
         [Header("Generation vocabulary")]
         [SerializeField] private SegmentChallengeVector challenge;
-        [SerializeField] private string[] tags = { "movement", "combat_training" };
+        [SerializeField] private string[] tags = { "movement", "combat" };
         [SerializeField] private CorridorSocketDescriptor[] sockets = Array.Empty<CorridorSocketDescriptor>();
 
         [Header("Eligibility")]
@@ -98,6 +128,8 @@ namespace SphereCorridor.Corridor
         [SerializeField, Min(0), Tooltip("Zero means no authored maximum.")]
         private int maximumAppearances;
         [SerializeField, Min(0)] private int cooldownSegments;
+
+        [Header("Segment compatibility")]
         [SerializeField] private string[] allowedFollowingSegmentIds = Array.Empty<string>();
         [SerializeField] private string[] prohibitedFollowingSegmentIds = Array.Empty<string>();
         [SerializeField] private string[] adjacencyExclusions = Array.Empty<string>();
@@ -149,6 +181,40 @@ namespace SphereCorridor.Corridor
         }
 
         /// <summary>
+        /// Assigns the current catalog rules used by the finite planner. The setup
+        /// script writes the complete group together so an asset cannot accidentally
+        /// retain a weight from one segment role and adjacency rules from another.
+        /// Empty following/prohibited arrays mean "no restriction".
+        /// </summary>
+        public void ConfigureGenerationRules(
+            SegmentChallengeVector challengeVector,
+            string[] segmentTags,
+            int firstEligibleTier,
+            int lastEligibleTier,
+            float authoredWeight,
+            int requiredAppearances,
+            int appearanceLimit,
+            int repeatCooldown,
+            string[] allowedNextIds = null,
+            string[] prohibitedNextIds = null,
+            string[] excludedNeighbourIds = null,
+            string[] unlockIds = null)
+        {
+            challenge = challengeVector;
+            tags = segmentTags ?? Array.Empty<string>();
+            minimumTier = Mathf.Max(0, firstEligibleTier);
+            maximumTier = Mathf.Max(minimumTier, lastEligibleTier);
+            selectionWeight = Mathf.Max(0.01f, authoredWeight);
+            minimumAppearances = Mathf.Max(0, requiredAppearances);
+            maximumAppearances = Mathf.Max(0, appearanceLimit);
+            cooldownSegments = Mathf.Max(0, repeatCooldown);
+            allowedFollowingSegmentIds = allowedNextIds ?? Array.Empty<string>();
+            prohibitedFollowingSegmentIds = prohibitedNextIds ?? Array.Empty<string>();
+            adjacencyExclusions = excludedNeighbourIds ?? Array.Empty<string>();
+            requiredUnlocks = unlockIds ?? Array.Empty<string>();
+        }
+
+        /// <summary>
         /// Rejects incomplete authoring before the planner or streamer uses this
         /// asset. Failing here produces one useful setup error instead of a later
         /// null reference while the game is running.
@@ -181,6 +247,12 @@ namespace SphereCorridor.Corridor
                 return false;
             }
 
+            if (maximumAppearances > 0 && minimumAppearances > maximumAppearances)
+            {
+                reason = "Minimum appearances cannot exceed the non-zero maximum.";
+                return false;
+            }
+
 
             if (blueprint != null && !blueprint.IsValid(out reason))
             {
@@ -200,6 +272,18 @@ namespace SphereCorridor.Corridor
         {
             maximumTier = Mathf.Max(maximumTier, minimumTier);
             selectionWeight = Mathf.Max(0.01f, selectionWeight);
+            minimumAppearances = Mathf.Max(0, minimumAppearances);
+            maximumAppearances = Mathf.Max(0, maximumAppearances);
+            cooldownSegments = Mathf.Max(0, cooldownSegments);
+            tags ??= Array.Empty<string>();
+            requiredUnlocks ??= Array.Empty<string>();
+            allowedFollowingSegmentIds ??= Array.Empty<string>();
+            prohibitedFollowingSegmentIds ??= Array.Empty<string>();
+            adjacencyExclusions ??= Array.Empty<string>();
         }
+
+#if UNITY_EDITOR
+        private string ValidationMessage => IsValid(out string reason) ? string.Empty : reason;
+#endif
     }
 }

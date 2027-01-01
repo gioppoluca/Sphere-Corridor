@@ -18,6 +18,12 @@ namespace SphereCorridor.Combat
         /// <summary>Draws only in Editor and Development Builds.</summary>
         private void OnGUI()
         {
+            if (playerHealth != null && playerHealth.IsProtected && !playerHealth.HasSpawnProtection)
+            {
+                GUI.Box(new Rect(Screen.width * 0.5f - 115f, 20f, 230f, 32f),
+                    $"HIT   |   Integrity {playerHealth.CurrentHealth:0.##}/{playerHealth.MaximumHealth:0.##}");
+            }
+
             if (!Debug.isDebugBuild || playerHealth == null || weapon == null)
             {
                 return;
@@ -25,11 +31,14 @@ namespace SphereCorridor.Combat
 
             GUILayout.BeginArea(new Rect(20f, 280f, 470f, 135f), GUI.skin.box);
             GUILayout.Label("COMBAT DIAGNOSTICS");
-            GUILayout.Label($"Integrity: {playerHealth.CurrentHealth:F0}/{playerHealth.MaximumHealth:F0}");
-            GUILayout.Label($"Weapon: {weapon.Definition?.StableId ?? "unavailable"}");
-            GUILayout.Label($"Mode: {weapon.Definition?.FireMode.ToString() ?? "unavailable"}");
+            GUILayout.Label($"Integrity: {playerHealth.CurrentHealth:0.##}/{playerHealth.MaximumHealth:0.##}");
+            WeaponDefinition definition = weapon.Definition;
+            GUILayout.Label($"Weapon: {(definition != null ? definition.StableId : "unavailable")}");
+            GUILayout.Label($"Mode: {(definition != null ? definition.FireMode.ToString() : "unavailable")}");
             GUILayout.Label($"Shots fired: {weapon.ShotsFired}");
-            GUILayout.Label("Orange block: plasma immune   Magenta target: 3 plasma hits");
+            GUILayout.Label(playerHealth.HasSpawnProtection ? "Respawn protection" :
+                playerHealth.IsProtected ? "HIT  |  Temporary protection" :
+                playerHealth.IsDead ? "Integrity depleted" : "Ready");
             GUILayout.EndArea();
         }
     }

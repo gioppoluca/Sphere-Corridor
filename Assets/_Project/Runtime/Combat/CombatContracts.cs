@@ -1,3 +1,5 @@
+using Stat = SphereCorridor.Corridor.Generation.ElementParameter;
+using SphereCorridor.Corridor.Generation;
 using System;
 using UnityEngine;
 
@@ -32,9 +34,16 @@ namespace SphereCorridor.Combat
             CombatFaction faction,
             Vector3 hitPosition,
             Vector3 direction,
-            DamageTypeDefinition damageType)
+            DamageTypeDefinition damageType,
+            DamageExtras extras = default)
+            : this(new DamagePayload(amount, source, extras), source, faction, hitPosition, direction, damageType)
         {
-            Amount = amount;
+        }
+
+        public DamagePacket(DamagePayload payload, GameObject source, CombatFaction faction,
+            Vector3 hitPosition, Vector3 direction, DamageTypeDefinition damageType)
+        {
+            Payload = payload;
             Source = source;
             Faction = faction;
             HitPosition = hitPosition;
@@ -42,7 +51,8 @@ namespace SphereCorridor.Combat
             DamageType = damageType;
         }
 
-        public float Amount { get; }
+        public DamagePayload Payload { get; }
+        public float Amount => Payload.Amount;
         public GameObject Source { get; }
         public CombatFaction Faction { get; }
         public Vector3 HitPosition { get; }
@@ -99,20 +109,50 @@ namespace SphereCorridor.Combat
             Vector3 direction,
             GameObject source,
             CombatFaction faction,
-            WeaponDefinition weapon)
+            WeaponDefinition weapon, ElementStats stats = null, Transform target = null, Pulse pulse = default)
         {
             Position = position;
             Direction = direction;
             Source = source;
             Faction = faction;
             Weapon = weapon;
+            Stats = stats;
+            Target = target;
+            Pulse = pulse.Active && faction == CombatFaction.Player && weapon != null && !weapon.IsBeam &&
+                weapon.Pattern == ShotPattern.Direct && weapon.Trajectory is StraightProjectileTrajectoryDefinition
+                ? pulse : default;
+            Payload = weapon == null ? default : new DamagePayload(stats?[Stat.Damage] ?? weapon.Damage, source, weapon.Extras, weapon, stats);
         }
+
+        private ProjectileSpawnRequest(in ProjectileSpawnRequest shot, Vector3 direction)
+        {
+            Position = shot.Position;
+            Direction = direction;
+            Source = shot.Source;
+            Faction = shot.Faction;
+            Weapon = shot.Weapon;
+            Payload = shot.Payload;
+            Stats = shot.Stats;
+            Target = shot.Target;
+            Pulse = shot.Pulse;
+        }
+
+        public ProjectileSpawnRequest WithDirection(Vector3 direction) => new ProjectileSpawnRequest(this, direction);
+        public DamagePayload Payload { get; }
 
         public Vector3 Position { get; }
         public Vector3 Direction { get; }
         public GameObject Source { get; }
         public CombatFaction Faction { get; }
+        public Transform Target { get; }
         public WeaponDefinition Weapon { get; }
+        public ElementStats Stats { get; }
+        public Pulse Pulse { get; }
+        private float NominalLifetime => Stats?[Stat.ShotLifetime] ?? Weapon.ProjectileLifetime;
+        public float Lifetime => Pulse.Active ? Pulse.FlightTime(NominalSpeed, NominalLifetime) : NominalLifetime;
+        public float Speed => Pulse.Active ? Pulse.Speed : NominalSpeed;
+        private float NominalSpeed => Stats != null && Stats.Has(Stat.ShotSpeed) ? Stats[Stat.ShotSpeed] : Weapon.ProjectileSpeed;
+        public float Range => Stats != null && Stats.Has(Stat.BeamRange) ? Stats[Stat.BeamRange] : Weapon.BeamRange;
     }
 
     /// <summary>Allows pooling to change without modifying the weapon controller.</summary>

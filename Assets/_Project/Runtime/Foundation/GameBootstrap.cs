@@ -1,4 +1,6 @@
 using System.Collections;
+using SphereCorridor.Corridor.Generation;
+using SphereCorridor.Progression;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -15,6 +17,46 @@ namespace SphereCorridor.Foundation
 
         private static GameBootstrap instance;
         private bool sceneLoadInProgress;
+        // A single transfer between two Gameplay scenes, including direct Editor launches.
+        private static GeneratedRoute pendingCourse;
+        private static CampaignSession pendingSession;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void ResetCourse()
+        {
+            pendingCourse = null;
+            pendingSession = null;
+        }
+
+        internal static GeneratedRoute TakeCourse(out CampaignSession session)
+        {
+            var next = pendingCourse;
+            session = pendingSession;
+            ResetCourse();
+            return next;
+        }
+
+        internal static bool ReloadCourse(GeneratedRoute course, CampaignSession session = null)
+        {
+            if (course == null || pendingCourse != null ||
+                (instance != null && instance.sceneLoadInProgress)) return false;
+            if (session != null && !session.Owns(course.Level.Plan.Stage))
+                throw new System.InvalidOperationException("La tappa non appartiene alla partita attiva.");
+            pendingCourse = course;
+            pendingSession = session;
+            try
+            {
+                if (instance != null) instance.LoadGameplay();
+                else if (SceneManager.LoadSceneAsync(SceneIds.GameplayName, LoadSceneMode.Single) == null)
+                    ResetCourse();
+                return pendingCourse != null;
+            }
+            catch
+            {
+                ResetCourse();
+                throw;
+            }
+        }
 
         /// <summary>
         /// Gets the active bootstrap instance, or null before Bootstrap has initialized.
@@ -50,7 +92,7 @@ namespace SphereCorridor.Foundation
         }
 
         /// <summary>
-        /// Starts the temporary M0 gameplay sandbox.
+        /// Opens Gameplay with a pending course or the standalone run.
         /// </summary>
         public void LoadGameplay()
         {
@@ -58,7 +100,7 @@ namespace SphereCorridor.Foundation
         }
 
         /// <summary>
-        /// Returns to the temporary M0 main menu.
+        /// Returns to the main menu.
         /// </summary>
         public void LoadMainMenu()
         {
@@ -105,6 +147,7 @@ namespace SphereCorridor.Foundation
             AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
             if (operation == null)
             {
+                ResetCourse();
                 sceneLoadInProgress = false;
                 AppLog.Error(LogSubsystem, $"Unity could not begin loading scene '{sceneName}'.", this);
                 yield break;

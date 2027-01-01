@@ -11,7 +11,10 @@ namespace SphereCorridor.Corridor.Grid
     public sealed class SegmentBlueprintDefinition : ScriptableObject
     {
         [Header("Grid dimensions")]
-        [SerializeField] private string stableId = "training_combat_grid";
+#if UNITY_EDITOR
+        [SaintsField.ValidateInput(nameof(ValidationMessage), order = -1)]
+#endif
+        [SerializeField] private string stableId = string.Empty;
         [SerializeField, Min(1)] private int lengthCells = 20;
         [SerializeField, Min(1)] private int widthCells = 6;
         [SerializeField, Min(0.25f)] private float cellSize = 2f;
@@ -78,6 +81,24 @@ namespace SphereCorridor.Corridor.Grid
             return lengthIndex * widthCells + widthIndex;
         }
 
+        /// <summary>Count authored anchors once. Floor and wall pressure are separate from content.</summary>
+        public float GetContentRisk(out int minimumTier)
+        {
+            float cost = 0f;
+            minimumTier = 0;
+            foreach (var cell in contentCells)
+            {
+                if (cell.Definition != null)
+                {
+                    cost += cell.Stats == null ? cell.Definition.DifficultyCost :
+                        cell.Stats.Integer(Generation.ElementParameter.BaseRisk) + (cell.Weapon?.RiskBonus ?? 0);
+                    minimumTier = Mathf.Max(minimumTier, cell.Definition.MinimumTier);
+                }
+            }
+
+            return cost;
+        }
+
         /// <summary>Returns one floor cell after bounds validation.</summary>
         public FloorGridCell GetFloorCell(int lengthIndex, int widthIndex)
         {
@@ -133,5 +154,9 @@ namespace SphereCorridor.Corridor.Grid
         public int ContentCellCount => contentCells == null ? 0 : contentCells.Length;
         public int NearBoundaryCount => nearBoundary == null ? 0 : nearBoundary.Length;
         public int FarBoundaryCount => farBoundary == null ? 0 : farBoundary.Length;
+
+#if UNITY_EDITOR
+        private string ValidationMessage => IsValid(out string reason) ? string.Empty : reason;
+#endif
     }
 }

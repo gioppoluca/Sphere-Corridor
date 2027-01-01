@@ -3,7 +3,11 @@
     "rootNamespace": "SphereCorridor.Tests.EditMode",
     "references": [
         "SphereCorridor.Runtime",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "Unity.InputSystem.TestFramework",
+        "SphereCorridor.Diagnostics",
+        "SphereCorridor.Editor",
+        "SaintsField.Editor"
     ],
     "includePlatforms": [
         "Editor"

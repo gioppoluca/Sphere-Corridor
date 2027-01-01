@@ -92,12 +92,25 @@ namespace SphereCorridor.Tests.EditMode
             InputActionAsset inputAsset = AssetDatabase.LoadAssetAtPath<InputActionAsset>(InputActionsPath);
             Assert.That(inputAsset, Is.Not.Null, $"Input action asset is missing: {InputActionsPath}");
 
-            AssertBinding(inputAsset, "Player/MoveHorizontal", "<Keyboard>/upArrow");
-            AssertBinding(inputAsset, "Player/MoveHorizontal", "<Keyboard>/downArrow");
-            AssertBinding(inputAsset, "Player/MoveHorizontal", "<Gamepad>/leftStick/y");
-            AssertBinding(inputAsset, "Player/MoveLateral", "<Keyboard>/leftArrow");
-            AssertBinding(inputAsset, "Player/MoveLateral", "<Keyboard>/rightArrow");
-            AssertBinding(inputAsset, "Player/MoveLateral", "<Gamepad>/leftStick/x");
+            AssertBinding(inputAsset, "Player/MoveHorizontal", "<Keyboard>/leftArrow");
+            AssertBinding(inputAsset, "Player/MoveHorizontal", "<Keyboard>/rightArrow");
+            AssertCompositePart(inputAsset, "Player/MoveHorizontal", "<Keyboard>/leftArrow", "negative");
+            AssertCompositePart(inputAsset, "Player/MoveHorizontal", "<Keyboard>/rightArrow", "positive");
+            AssertBinding(inputAsset, "Player/MoveHorizontal", "<Gamepad>/leftStick/x");
+            AssertBindingExcludesProcessor(inputAsset, "Player/MoveHorizontal", "<Gamepad>/leftStick/x", "invert");
+            AssertBinding(inputAsset, "Player/MoveHorizontal", "<Gamepad>/dpad/left");
+            AssertBinding(inputAsset, "Player/MoveHorizontal", "<Gamepad>/dpad/right");
+            AssertCompositePart(inputAsset, "Player/MoveHorizontal", "<Gamepad>/dpad/left", "negative");
+            AssertCompositePart(inputAsset, "Player/MoveHorizontal", "<Gamepad>/dpad/right", "positive");
+            AssertBinding(inputAsset, "Player/MoveLateral", "<Keyboard>/upArrow");
+            AssertBinding(inputAsset, "Player/MoveLateral", "<Keyboard>/downArrow");
+            AssertCompositePart(inputAsset, "Player/MoveLateral", "<Keyboard>/upArrow", "positive");
+            AssertCompositePart(inputAsset, "Player/MoveLateral", "<Keyboard>/downArrow", "negative");
+            AssertBinding(inputAsset, "Player/MoveLateral", "<Gamepad>/leftStick/y");
+            AssertBinding(inputAsset, "Player/MoveLateral", "<Gamepad>/dpad/up");
+            AssertBinding(inputAsset, "Player/MoveLateral", "<Gamepad>/dpad/down");
+            AssertCompositePart(inputAsset, "Player/MoveLateral", "<Gamepad>/dpad/up", "positive");
+            AssertCompositePart(inputAsset, "Player/MoveLateral", "<Gamepad>/dpad/down", "negative");
             AssertBinding(inputAsset, "Player/Jump", "<Gamepad>/buttonSouth");
             AssertBinding(inputAsset, "Player/Fire", "<Gamepad>/buttonWest");
             AssertBinding(inputAsset, "Player/Fire", "<Gamepad>/rightShoulder");
@@ -117,6 +130,47 @@ namespace SphereCorridor.Tests.EditMode
                 action.bindings.Any(binding => binding.path == controlPath),
                 Is.True,
                 $"Action '{actionPath}' is missing binding '{controlPath}'.");
+        }
+
+        /// <summary>
+        /// Checks the sign assigned inside a 1D composite. This proves, for example,
+        /// that Right is forward rather than merely proving the Right Arrow is present.
+        /// </summary>
+        private static void AssertCompositePart(
+            InputActionAsset inputAsset,
+            string actionPath,
+            string controlPath,
+            string expectedPartName)
+        {
+            InputAction action = inputAsset.FindAction(actionPath, throwIfNotFound: false);
+            Assert.That(action, Is.Not.Null, $"Input action is missing: {actionPath}");
+            Assert.That(
+                action.bindings.Any(binding =>
+                    binding.path == controlPath &&
+                    binding.isPartOfComposite &&
+                    binding.name == expectedPartName),
+                Is.True,
+                $"Binding '{controlPath}' must be the '{expectedPartName}' composite part.");
+        }
+
+        /// <summary>
+        /// Protects natural stick direction by rejecting a processor that would flip
+        /// physical Right into negative brake input.
+        /// </summary>
+        private static void AssertBindingExcludesProcessor(
+            InputActionAsset inputAsset,
+            string actionPath,
+            string controlPath,
+            string excludedProcessor)
+        {
+            InputAction action = inputAsset.FindAction(actionPath, throwIfNotFound: false);
+            Assert.That(action, Is.Not.Null, $"Input action is missing: {actionPath}");
+            Assert.That(
+                action.bindings.Any(binding =>
+                    binding.path == controlPath &&
+                    !binding.processors.Contains(excludedProcessor)),
+                Is.True,
+                $"Binding '{controlPath}' must not use processor '{excludedProcessor}'.");
         }
 
         /// <summary>

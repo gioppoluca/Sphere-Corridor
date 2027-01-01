@@ -9,6 +9,9 @@ namespace SphereCorridor.Combat
     [CreateAssetMenu(fileName = "DamageType", menuName = "Sphere Corridor/Combat/Damage Type")]
     public sealed class DamageTypeDefinition : ScriptableObject
     {
+#if UNITY_EDITOR
+        [SaintsField.ValidateInput(nameof(ValidationMessage), order = -1)]
+#endif
         [SerializeField] private string stableId = "plasma";
         [SerializeField] private string displayName = "Plasma";
 
@@ -34,5 +37,9 @@ namespace SphereCorridor.Combat
             reason = string.Empty;
             return true;
         }
+
+#if UNITY_EDITOR
+        private string ValidationMessage => IsValid(out string reason) ? string.Empty : reason;
+#endif
     }
 }

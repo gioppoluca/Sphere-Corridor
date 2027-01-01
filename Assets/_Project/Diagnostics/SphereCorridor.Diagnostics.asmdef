@@ -1,0 +1,10 @@
+{
+    "name": "SphereCorridor.Diagnostics",
+    "rootNamespace": "SphereCorridor.Diagnostics",
+    "references": [
+        "SphereCorridor.Runtime",
+        "IngameDebugConsole.Runtime",
+        "Unity.InputSystem"
+    ],
+    "autoReferenced": false
+}

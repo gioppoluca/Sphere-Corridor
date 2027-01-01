@@ -12,10 +12,13 @@ namespace SphereCorridor.Movement
     {
         private const string LogSubsystem = "MovementBoundary";
 
+        [SaintsField.Required("Assign the player Rigidbody.")]
         [SerializeField] private Rigidbody body;
+        [SaintsField.Required("Assign the camera that supplies the rear boundary.")]
         [SerializeField] private OverheadFollowCamera followCamera;
 
         private bool wasConstrained;
+        internal bool ArenaActive { get; set; }
 
         /// <summary>
         /// Assigns the physics body and the camera that owns screen composition.
@@ -31,7 +34,7 @@ namespace SphereCorridor.Movement
         /// </summary>
         private void FixedUpdate()
         {
-            if (body == null || followCamera == null || !followCamera.HasRearBoundary)
+            if (ArenaActive || body == null || followCamera == null || !followCamera.HasRearBoundary)
             {
                 return;
             }

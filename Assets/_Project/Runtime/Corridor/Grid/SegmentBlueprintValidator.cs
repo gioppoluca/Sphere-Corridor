@@ -1,3 +1,5 @@
+using Stat = SphereCorridor.Corridor.Generation.ElementParameter;
+using SphereCorridor.Corridor.Generation;
 using System.Collections.Generic;
 
 namespace SphereCorridor.Corridor.Grid
@@ -65,16 +67,31 @@ namespace SphereCorridor.Corridor.Grid
             out string reason)
         {
             bool[] occupiedCells = new bool[blockedCells.Length];
+            // Reserve protruding targets before testing multi-cell content in any column.
+            for (int x = 0; x < blueprint.LengthCells; x++)
+            {
+                if (!ReservePair(blueprint, x, occupiedCells, blockedCells, out reason) ||
+                    !ReserveLatch(blueprint, blueprint.GetNearBoundary(x).Definition, x, 0,
+                        occupiedCells, blockedCells, out reason) ||
+                    !ReserveLatch(blueprint, blueprint.GetFarBoundary(x).Definition, x, blueprint.WidthCells - 1,
+                        occupiedCells, blockedCells, out reason))
+                {
+                    return false;
+                }
+            }
+
+            var checkedWalls = new HashSet<BoundaryTileDefinition>();
+            var checkedFloors = new HashSet<FloorTileDefinition>();
             for (int lengthIndex = 0; lengthIndex < blueprint.LengthCells; lengthIndex++)
             {
                 BoundaryTileDefinition near = blueprint.GetNearBoundary(lengthIndex).Definition;
                 BoundaryTileDefinition far = blueprint.GetFarBoundary(lengthIndex).Definition;
-                if (near != null && !near.IsValid(out reason))
+                if (near != null && checkedWalls.Add(near) && !near.IsValid(out reason))
                 {
                     return false;
                 }
 
-                if (far != null && !far.IsValid(out reason))
+                if (far != null && checkedWalls.Add(far) && !far.IsValid(out reason))
                 {
                     return false;
                 }
@@ -88,7 +105,7 @@ namespace SphereCorridor.Corridor.Grid
                         return false;
                     }
 
-                    if (!floor.IsValid(out reason))
+                    if (checkedFloors.Add(floor) && !floor.IsValid(out reason))
                     {
                         return false;
                     }
@@ -105,29 +122,42 @@ namespace SphereCorridor.Corridor.Grid
                         return false;
                     }
 
-                    int footprintLength = placeable.FootprintLengthCells;
-                    int footprintWidth = placeable.FootprintWidthCells;
-                    if ((contentCell.QuarterTurns & 1) != 0)
+                    if (placeable.Sentry != null && (contentCell.QuarterTurns != 0 ||
+                        placeable.LocalScale.z + 2f * (System.Math.Abs(placeable.LocalOffset.z) + (contentCell.Stats != null && contentCell.Stats.Has(Stat.PatrolRadius)
+                                ? contentCell.Stats[Stat.PatrolRadius] : placeable.Sentry.PatrolRadius))
+                            > placeable.FootprintWidthCells * blueprint.CellSize ||
+                        placeable.LocalScale.x + 2f * (System.Math.Abs(placeable.LocalOffset.x) +
+                            (placeable.Sentry.Style == Enemies.PatrolStyle.Hunt
+                                ? contentCell.Stats?[Stat.HuntReach] ?? placeable.Sentry.HuntReach : 0f))
+                            > placeable.FootprintLengthCells * blueprint.CellSize))
                     {
-                        (footprintLength, footprintWidth) = (footprintWidth, footprintLength);
+                        reason = "The sentry must face the entrance and patrol within its reserved cells.";
+                        return false;
                     }
 
-                    // The authored placement point remains the selected cell centre.
-                    // Larger footprints reserve neighbouring cells around that anchor;
-                    // even dimensions intentionally bias toward the positive axis.
-                    int footprintStartLength = lengthIndex - (footprintLength - 1) / 2;
-                    int footprintStartWidth = widthIndex - (footprintWidth - 1) / 2;
-
-                    for (int lengthOffset = 0; lengthOffset < footprintLength; lengthOffset++)
+                    if (placeable.IsDevice && (contentCell.QuarterTurns != 0 || blueprint.CellSize != 2f ||
+                        (placeable.IsField && blueprint.WidthCells != 6)))
                     {
-                        for (int widthOffset = 0; widthOffset < footprintWidth; widthOffset++)
+                        reason = "Mechanisms require an aligned 2 m grid and gates span all six lanes.";
+                        return false;
+                    }
+                    var footprint = contentCell.Footprint(lengthIndex, widthIndex);
+                    if (footprint.xMin < blueprint.SafeEntryColumns ||
+                        footprint.xMax > blueprint.LengthCells - blueprint.SafeExitColumns ||
+                        footprint.yMin < 0 || footprint.yMax > blueprint.WidthCells)
+                    {
+                        reason = $"Placeable '{placeable.StableId}' footprint leaves the playable area or enters a safety zone.";
+                        return false;
+                    }
+
+                    for (int occupiedLength = footprint.xMin; occupiedLength < footprint.xMax; occupiedLength++)
+                    {
+                        for (int occupiedWidth = footprint.yMin; occupiedWidth < footprint.yMax; occupiedWidth++)
                         {
-                            int occupiedLength = footprintStartLength + lengthOffset;
-                            int occupiedWidth = footprintStartWidth + widthOffset;
-                            if (occupiedLength < 0 || occupiedWidth < 0 ||
-                                occupiedLength >= blueprint.LengthCells || occupiedWidth >= blueprint.WidthCells)
+                            FloorTileDefinition support = blueprint.GetFloorCell(occupiedLength, occupiedWidth).Definition;
+                            if (support == null || !support.IsSafeSupport)
                             {
-                                reason = $"Placeable '{placeable.StableId}' footprint leaves the grid.";
+                                reason = $"Placeable '{placeable.StableId}' needs support across its footprint.";
                                 return false;
                             }
 
@@ -152,6 +182,61 @@ namespace SphereCorridor.Corridor.Grid
             return true;
         }
 
+        private static bool ReservePair(SegmentBlueprintDefinition grid, int x, bool[] occupied,
+            bool[] blocked, out string reason)
+        {
+            reason = string.Empty;
+            var near = grid.GetNearBoundary(x).Definition;
+            var far = grid.GetFarBoundary(x).Definition;
+            if (!(near != null && near.IsClosingWall) && !(far != null && far.IsClosingWall)) return true;
+            var pair = grid.GetNearBoundary(x).Stats?.Walls ?? near?.ClosingWall;
+            if (near != far || pair == null || !pair.Fits(grid.WidthCells) ||
+                pair != (grid.GetFarBoundary(x).Stats?.Walls ?? far?.ClosingWall) ||
+                x < grid.SafeEntryColumns || x >= grid.LengthCells - grid.SafeExitColumns ||
+                (x - grid.SafeEntryColumns) * grid.CellSize < pair.TriggerDistance)
+            {
+                reason = $"Closing walls at column {x} need paired sides, a clear approach and a full-width reservation.";
+                return false;
+            }
+            for (int lane = 0; lane < grid.WidthCells; lane++)
+            {
+                var floor = grid.GetFloorCell(x, lane).Definition;
+                if (floor == null || !floor.IsSafeSupport)
+                {
+                    reason = $"Closing walls at column {x} need uninterrupted support.";
+                    return false;
+                }
+                int index = grid.GetIndex(x, lane);
+                occupied[index] = true;
+                // Connectivity here describes the deck after reopening. Occupancy stays exclusive.
+                blocked[index] = false;
+            }
+            return true;
+        }
+
+        private static bool ReserveLatch(SegmentBlueprintDefinition grid, BoundaryTileDefinition tile,
+            int x, int lane, bool[] occupied, bool[] blocked, out string reason)
+        {
+            reason = string.Empty;
+            if (tile == null || (!tile.ExposesEdge && (tile.Kind != BoundaryKind.Destructible || tile.LatchDepth <= 0f)))
+            {
+                return true;
+            }
+
+            int index = grid.GetIndex(x, lane);
+            FloorTileDefinition floor = grid.GetFloorCell(x, lane).Definition;
+            if (tile.LatchDepth > grid.CellSize || occupied[index] || floor == null || !floor.IsSafeSupport ||
+                x < grid.SafeEntryColumns || x >= grid.LengthCells - grid.SafeExitColumns)
+            {
+                reason = $"Wall target [{x},{lane}] needs one free outside cell beyond the safety zones.";
+                return false;
+            }
+
+            occupied[index] = true;
+            blocked[index] = true;
+            return true;
+        }
+
         /// <summary>Requires safe columns to be walkable and free from content anchors.</summary>
         private static bool ValidateSafetyZones(SegmentBlueprintDefinition blueprint, out string reason)
         {
@@ -167,7 +252,7 @@ namespace SphereCorridor.Corridor.Grid
                 for (int widthIndex = 0; widthIndex < blueprint.WidthCells; widthIndex++)
                 {
                     FloorTileDefinition floor = blueprint.GetFloorCell(lengthIndex, widthIndex).Definition;
-                    if (!floor.IsWalkable || blueprint.GetContentCell(lengthIndex, widthIndex).Definition != null)
+                    if (!floor.IsSafeSupport || blueprint.GetContentCell(lengthIndex, widthIndex).Definition != null)
                     {
                         reason = $"Safety cell [{lengthIndex},{widthIndex}] must be walkable and empty.";
                         return false;
@@ -287,7 +372,7 @@ namespace SphereCorridor.Corridor.Grid
 
             int index = blueprint.GetIndex(lengthIndex, widthIndex);
             FloorTileDefinition floor = blueprint.GetFloorCell(lengthIndex, widthIndex).Definition;
-            return floor != null && floor.IsWalkable && !blockedCells[index];
+            return floor != null && floor.IsSafeSupport && !blockedCells[index];
         }
     }
 }

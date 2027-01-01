@@ -19,6 +19,8 @@ namespace SphereCorridor.CameraSystem
         [SerializeField, Min(0f)] private float minimumLookAhead = 3f;
         [SerializeField, Min(0f)] private float maximumLookAhead = 6f;
         [SerializeField, Min(0.01f)] private float speedForMaximumLookAhead = 11f;
+
+        [Header("Camera response")]
         [SerializeField, Min(0.01f)] private float positionSmoothTime = 0.14f;
 
         public float Height => height;

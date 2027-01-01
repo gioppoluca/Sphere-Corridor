@@ -56,9 +56,10 @@ namespace SphereCorridor.Combat
         }
 
         /// <summary>Initializes capacity after Unity deserializes the definition.</summary>
-        private void Awake()
-        {
-            CurrentCapacity = definition == null ? 0f : definition.Capacity;
-        }
+        private void Awake() => Recharge();
+
+        internal void SetRemaining(float charge) => CurrentCapacity = Mathf.Clamp(charge, 0f, MaximumCapacity);
+
+        public void Recharge() => CurrentCapacity = MaximumCapacity;
     }
 }

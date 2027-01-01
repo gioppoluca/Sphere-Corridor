@@ -86,7 +86,13 @@ namespace SphereCorridor.Editor
                 return;
             }
             WeaponDefinition weapon = EnsureAsset<WeaponDefinition>(WeaponPath);
-            weapon.ConfigurePlasmaLab(plasma, projectilePrefab, trajectory);
+            weapon.Bind(AssetDatabase.LoadAssetAtPath<WeaponTable>(
+                "Assets/_Project/Definitions/Combat/WeaponTable.asset"), "player_plasma_pulse");
+            if (!weapon.IsValid(out var error))
+            {
+                AppLog.Error(LogSubsystem, error);
+                return;
+            }
 
             HealthDefinition playerHealth = EnsureAsset<HealthDefinition>(PlayerHealthPath);
             playerHealth.Configure(
@@ -127,7 +133,7 @@ namespace SphereCorridor.Editor
                 immuneHealth,
                 vulnerableHealth);
             bool segmentValid = ValidateSegmentDefinition();
-            bool sceneConfigured = ConfigureCombatScene(labRoot, projectilePrefab, weapon, playerHealth);
+            bool sceneConfigured = ConfigureCombatScene(labRoot, weapon.ProjectilePrefab, weapon, playerHealth);
             if (!prefabConfigured || !segmentValid || !sceneConfigured)
             {
                 AppLog.Error(LogSubsystem, "M2 setup stopped because one generated dependency is invalid.");

@@ -1,0 +1,23 @@
+{
+    "name": "SphereCorridor.Tests.PlayMode",
+    "rootNamespace": "SphereCorridor.Tests.PlayMode",
+    "references": [
+        "SphereCorridor.Runtime",
+        "Unity.InputSystem",
+        "Unity.InputSystem.TestFramework",
+        "SphereCorridor.Diagnostics",
+        "IngameDebugConsole.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false,
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

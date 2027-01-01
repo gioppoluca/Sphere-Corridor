@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 720832728}
   - component: {fileID: 720832727}
   m_Layer: 0
-  m_Name: '[M0 Main Menu]'
+  m_Name: Main Menu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -148,6 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1485ec6b43659e6459dc5152bfdc5a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: SphereCorridor.Runtime::SphereCorridor.Foundation.FoundationMainMenu
+  run: {fileID: 11400000, guid: c0e115584b26f0245a750be8e4da7621, type: 2}
 --- !u!4 &720832728
 Transform:
   m_ObjectHideFlags: 0

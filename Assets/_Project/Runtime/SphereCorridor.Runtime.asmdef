@@ -2,7 +2,10 @@
     "name": "SphereCorridor.Runtime",
     "rootNamespace": "SphereCorridor",
     "references": [
-        "Unity.InputSystem"
+        "Unity.Behavior",
+        "Unity.Behavior.SerializableGUID",
+        "Unity.InputSystem",
+        "SaintsField.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

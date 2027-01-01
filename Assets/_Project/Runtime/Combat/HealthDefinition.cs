@@ -10,9 +10,18 @@ namespace SphereCorridor.Combat
     [CreateAssetMenu(fileName = "Health", menuName = "Sphere Corridor/Combat/Health Definition")]
     public sealed class HealthDefinition : ScriptableObject
     {
+        [Header("Health and allegiance")]
+#if UNITY_EDITOR
+        [SaintsField.ValidateInput(nameof(ValidationMessage), order = -1)]
+#endif
         [SerializeField, Min(0.01f)] private float maximumHealth = 3f;
         [SerializeField] private CombatFaction faction = CombatFaction.Environment;
         [SerializeField] private bool allowFriendlyFire;
+
+        [SerializeField, Min(0f)] private float invulnerabilitySeconds;
+        public float InvulnerabilitySeconds => invulnerabilitySeconds;
+
+        [Header("Damage and destruction")]
         [SerializeField] private DamageResistanceEntry[] resistances = Array.Empty<DamageResistanceEntry>();
         [SerializeField] private DeathEffectDefinition[] deathEffects = Array.Empty<DeathEffectDefinition>();
 
@@ -55,5 +64,9 @@ namespace SphereCorridor.Combat
             reason = string.Empty;
             return true;
         }
+
+#if UNITY_EDITOR
+        private string ValidationMessage => IsValid(out string reason) ? string.Empty : reason;
+#endif
     }
 }

@@ -51,7 +51,7 @@ can open the Gameplay sandbox, which displays geometric placeholders.
 
 ## Build smoke test
 
-Run **Tools > Sphere Corridor > M0 > Build Windows Development**. The build is
+Run **Tools > Sphere Corridor > Build > Windows Development**. The build is
 written to:
 
 ```text
